@@ -195,8 +195,8 @@ const PF={
 const DG=[["oddiy","Oddiy"],["klassik","Klassik"],["zamonaviy","Zamonaviy"]];
 const SH=[["business","Business","FFFFFF","1969B4","0D2344"],["gradient","Gradient","F7F5FF","B441DC","362496"],["minimal","Minimal","FFFFFF","B09169","303030"],["dark","Dark","0F0F14","CDA350","23232B"],["education","Education","FFFFFF","0091D2","0F3769"],["creative","Creative","FAEEFA","E641A0","491982"],["nature","Nature","EFF7EB","73A055","1E4B30"],["tech","Tech","051930","00BEDC","0B2540"],["elegant","Elegant","FFFFFF","7D91A5","324155"],["aurora","Aurora","EDF1FF","5091E6","1E2869"]];
 const pDoc=p=>3990+Math.ceil(Math.max(0,p-10)/5)*2000;
-const pSl=(n,z)=>({"Oddiy":2990,"O'rtacha":4990,"Premium":6990}[z]||2990)+Math.ceil(Math.max(0,n-10)/5)*100;
-const price=()=>T[st.type].s?pSl(st.son,T[st.type].z[st.z]):pDoc(st.son);
+const pSl=(n,z)=>[3500,5500,7500][z||0]+Math.ceil(Math.max(0,n-10)/5)*(z==2?1500:1000);
+const price=()=>T[st.type].s?pSl(st.son,st.z):pDoc(st.son);
 
 function openPayModal(){$("pm").classList.add("on")}
 function closePayModal(){$("pm").classList.remove("on")}
@@ -313,7 +313,7 @@ function sS(v){st.son=+v;$("sv").textContent=v;pr()}
 function pr(){
  const t=T[st.type],p=price();
  $("pl").innerHTML=(t.s?"Slayd":"Bet")+": <b>"+st.son+" "+t.u+"</b> · Narx: <b>"+(S.me.free_used?fmt(p):"Birinchi ish bepul")+"</b>";
- $("pn2").textContent=t.s?"Oddiy 2 990 · O'rtacha 4 990 · Premium 6 990 so'm (10 slaydgacha). Har 5 slayd +100 so'm.":"10 betgacha 3 990 so'm. Har 5 bet +2 000 so'm.";
+ $("pn2").textContent=t.s?["Oddiy: 10 slaydgacha 3 500 so'm. Tez va qisqa matn, manbalarsiz. Har 5 slayd +1 000 so'm.","O'rtacha: 10 slaydgacha 5 500 so'm. Internetdan tekshirilgan faktlar, qiziqarli faktlar va manbalar. Har 5 slayd +1 000 so'm.","Premium: 10 slaydgacha 7 500 so'm. Eng kuchli AI yozadi: chuqur va aniq matn, manbalar bilan. Har 5 slayd +1 500 so'm."][st.z]:"10 betgacha 3 990 so'm. Har 5 bet +2 000 so'm.";
  $("go").textContent=S.me.free_used?"Tayyorlash — "+fmt(p):"Tayyorlash (bepul)"
 }
 function rForm(){
