@@ -3,170 +3,277 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Talaba Yordamchi</title>
+<title>YordamchiAi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232F5BD3'/%3E%3Cstop offset='1' stop-color='%232EC4C9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='17' fill='url(%23g)'/%3E%3Cpath d='M18 17 32 33 46 17M32 33v16' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='50' cy='12' r='4.5' fill='%23F0C35A'/%3E%3C/svg%3E">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg1:#0a0820;--bg2:#1a1347;--ga:rgba(155,107,255,.4);--gb:rgba(61,155,255,.28);--g:rgba(255,255,255,.08);--gs:rgba(255,255,255,.15);--ln:rgba(255,255,255,.16);--tx:#fff;--mu:#bdb8dc;--ac:#9b6bff;--ac2:#3d9bff;--so:#c4a8ff;--cy:#5ee7ff;--fd:rgba(12,8,36,.5);--dk:rgba(28,20,62,.8);--r:18px}
-body.light{--bg1:#f5f2ff;--bg2:#dfe7ff;--ga:rgba(155,107,255,.25);--gb:rgba(61,155,255,.2);--g:rgba(255,255,255,.7);--gs:rgba(255,255,255,.95);--ln:rgba(110,80,240,.2);--tx:#15103a;--mu:#5d5a80;--so:#6d3ff5;--cy:#0e8fb0;--fd:rgba(255,255,255,.9);--dk:rgba(255,255,255,.88)}
+:root{
+ --bg1:#0A1430;--bg2:#13244E;--glass:rgba(255,255,255,.065);--glass2:rgba(255,255,255,.12);--edge:rgba(255,255,255,.14);--hi:rgba(255,255,255,.10);
+ --tx:#F2F6FF;--mu:#A9B7D8;--lapis:#2F5BD3;--tq:#3CD3D3;--gold:#F0C35A;--warn:#FFB86B;--bad:#FF7A85;--field:rgba(6,14,36,.45);--sheet:#101E44;--fade:rgba(10,20,48,.94);
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.045' stroke-width='1.2'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Cpath d='M0 36h8M64 36h8M36 0v8M36 64v8'/%3E%3C/g%3E%3C/svg%3E");
+ --r:20px;--rc:13px;--font:"Onest",-apple-system,"Segoe UI",Roboto,sans-serif;--disp:"Unbounded","Onest",sans-serif}
+body.light{
+ --bg1:#EAF0F8;--bg2:#DCE6F4;--glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.88);--edge:rgba(19,34,74,.12);--hi:rgba(255,255,255,.9);
+ --tx:#13224A;--mu:#55658A;--lapis:#2A52C4;--tq:#0B8C93;--gold:#A87A1F;--warn:#B5640E;--bad:#C2394A;--field:rgba(255,255,255,.75);--sheet:#F2F6FC;--fade:rgba(234,240,248,.95);
+ --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%2313224A' stroke-opacity='.06' stroke-width='1.2'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Cpath d='M0 36h8M64 36h8M36 0v8M36 64v8'/%3E%3C/g%3E%3C/svg%3E")}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;color:var(--tx);touch-action:manipulation;font:14px -apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-body{background:linear-gradient(170deg,var(--bg1),var(--bg2)) fixed}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px 320px at 100% 0,var(--ga),transparent 65%),radial-gradient(480px 320px at 0 55%,var(--gb),transparent 65%)}
-.app{max-width:520px;margin:0 auto;padding:58px 14px calc(104px + env(safe-area-inset-bottom))}
-.gl{background:var(--g);border:1px solid var(--ln);border-radius:var(--r);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.fab{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:30;width:34px;height:34px;border-radius:12px;border:1px solid var(--ln);background:var(--g);color:var(--tx);font-size:15px;cursor:pointer;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.mb{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:30;padding:8px 11px;border-radius:12px;background:var(--gs);border:1px solid var(--ln);font-size:11px;font-weight:700;color:var(--cy)}
-h1{margin:6px 0 2px;font-size:22px;font-weight:800}
-h2{margin:0 0 10px;font-size:20px}
-.sub{margin:0 0 12px;color:var(--mu);font-size:13px}
-.lb{display:block;font-size:12px;color:var(--mu);margin-bottom:7px}
-.nt{font-size:11px;color:var(--mu);text-align:center;margin-top:7px;line-height:1.4}
-.card{padding:12px;margin-bottom:10px}
-.seg{display:grid;gap:5px;padding:4px;border-radius:14px}
+html,body{margin:0;min-height:100%;color:var(--tx);touch-action:manipulation;font:15px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+html{background:var(--bg1)}body{background:var(--bg1)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--pat),radial-gradient(600px 380px at 105% -5%,rgba(60,211,211,.20),transparent 70%),radial-gradient(520px 380px at -10% 60%,rgba(47,91,211,.28),transparent 70%),linear-gradient(170deg,var(--bg1),var(--bg2))}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--tq);outline-offset:2px}
+.app{max-width:520px;margin:0 auto;padding:calc(66px + env(safe-area-inset-top)) 14px calc(108px + env(safe-area-inset-bottom))}
+.gl{background:var(--glass);border:1px solid var(--edge);border-radius:var(--r);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 1px 0 var(--hi)}
+.card{padding:14px;margin-bottom:10px}
+
+/* yuqori panel */
+.top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 14px;pointer-events:none;background:linear-gradient(to bottom,var(--fade) 62%,transparent)}
+.top>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:1px;font:600 13.5px/1 var(--disp);letter-spacing:-.01em;opacity:.92;user-select:none}
+.brand svg{width:22px;height:22px;margin-right:1px}
+.brand b{font-weight:500;color:var(--tq)}
+.tools{display:flex;align-items:center;gap:6px}
+.chip{height:34px;padding:0 11px;border-radius:12px;border:1px solid var(--edge);background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:12px;font-weight:700;color:var(--tq);cursor:pointer;white-space:nowrap}
+.tb{width:34px;height:34px;border-radius:12px;border:1px solid var(--edge);background:var(--glass);color:var(--tx);font-size:15px;cursor:pointer;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.tb.ln{font-size:11px;font-weight:700;letter-spacing:.02em}
+
+h1{margin:4px 0 2px;font:600 23px/1.2 var(--disp);letter-spacing:-.02em}
+h2{margin:0 0 12px;font:600 19px/1.25 var(--disp);letter-spacing:-.01em}
+h3{margin:0 0 6px;font:600 16px/1.3 var(--disp)}
+.sub{margin:0 0 14px;color:var(--mu);font-size:14px}
+.lb{display:block;font-size:13px;font-weight:600;color:var(--mu);margin-bottom:8px}
+.nt{font-size:12px;color:var(--mu);margin-top:8px;line-height:1.45}
+.sec{font-size:13px;font-weight:600;color:var(--mu);margin:18px 2px 8px}
+.banner{max-width:520px;margin:0 auto 10px;padding:10px 12px;border-radius:14px;font-size:13px;border:1px solid rgba(255,184,107,.4);background:rgba(255,184,107,.12);color:var(--tx)}
+.warn{display:flex;gap:9px;align-items:flex-start;padding:11px 12px;border-radius:14px;font-size:13px;line-height:1.45;border:1px solid rgba(255,184,107,.35);background:rgba(255,184,107,.10);margin-bottom:10px}
+.warn.bad{border-color:rgba(255,122,133,.4);background:rgba(255,122,133,.10)}
+.warn i{font-style:normal;flex:0 0 auto}
+.warn .btn{margin-top:8px}
+
+/* boshqaruv */
+.seg{display:grid;gap:4px;padding:4px;border-radius:14px;background:var(--field);border:1px solid var(--edge)}
 .seg.c2{grid-template-columns:1fr 1fr}.seg.c3{grid-template-columns:repeat(3,1fr)}
-.seg.in{background:var(--fd);border:1px solid var(--ln);border-radius:12px}
-.seg button{padding:8px 4px;border:0;border-radius:10px;background:transparent;color:var(--mu);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.seg button.on{background:linear-gradient(120deg,var(--ac),var(--ac2));color:#fff}
-input[type=text],input[type=number],textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--fd);color:var(--tx);font:inherit;font-size:15px}
-textarea{min-height:80px;resize:vertical}
-.chips{display:flex;flex-wrap:wrap;gap:5px}
-.chips button{padding:6px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--fd);color:var(--mu);font:inherit;font-size:12px;cursor:pointer}
-.chips button.on{border-color:var(--so);color:var(--tx);background:var(--gs)}
-.shg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
-.shg button{display:flex;align-items:center;gap:8px;padding:8px;border-radius:12px;border:1px solid var(--ln);background:var(--fd);color:var(--mu);font:inherit;font-size:12px;font-weight:600;cursor:pointer;text-align:left}
-.shg button.on{border-color:var(--so);color:var(--tx);background:var(--gs)}
-.sw{display:flex;flex:0 0 auto;width:36px;height:24px;border-radius:7px;overflow:hidden;border:1px solid rgba(128,128,128,.4)}
-.sw i{flex:1}
-.btn{width:100%;padding:12px;border:0;border-radius:14px;font:inherit;font-size:15px;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(120deg,var(--ac),var(--ac2));box-shadow:0 8px 22px rgba(155,107,255,.35)}
-.btn.gh{background:var(--g);color:var(--tx);box-shadow:none;border:1px solid var(--ln);font-size:13px;padding:9px;font-weight:600;margin-top:8px}
-.btn:disabled{opacity:.55}
-.row{display:flex;align-items:center;gap:12px;padding:11px;width:100%;color:var(--tx);font:inherit;text-align:left;cursor:pointer;margin-bottom:9px}
+.seg button{padding:9px 4px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--mu);font-size:13.5px;font-weight:600;cursor:pointer}
+.seg button.on{background:linear-gradient(120deg,rgba(47,91,211,.55),rgba(60,211,211,.45));border-color:rgba(255,255,255,.22);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+body.light .seg button.on{color:#fff;background:linear-gradient(120deg,rgba(42,82,196,.9),rgba(11,140,147,.85))}
+input[type=text],input[type=number],textarea{width:100%;padding:11px 12px;border-radius:var(--rc);border:1px solid var(--edge);background:var(--field);color:var(--tx);font:inherit;font-size:15px}
+textarea{min-height:76px;resize:vertical;line-height:1.45}
+input::placeholder,textarea::placeholder{color:var(--mu);opacity:.75}
+.cnt{text-align:right;font-size:11px;color:var(--mu);margin-top:4px}
+.cnt.over{color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:7px 11px;border-radius:999px;border:1px solid var(--edge);background:var(--field);color:var(--mu);font-size:13px;font-weight:600;cursor:pointer}
+.chips button.on{border-color:var(--tq);color:var(--tx);background:var(--glass2)}
+.btn{display:block;width:100%;padding:13px;border-radius:15px;font-size:15.5px;font-weight:700;color:#fff;cursor:pointer;border:1px solid rgba(255,255,255,.25);background:linear-gradient(120deg,rgba(47,91,211,.82),rgba(46,196,201,.78));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 26px rgba(47,91,211,.28)}
+.btn.gh{background:var(--glass);color:var(--tx);box-shadow:inset 0 1px 0 var(--hi);border-color:var(--edge);font-size:14px;padding:10px;font-weight:600;margin-top:8px}
+.btn.sm{display:inline-block;width:auto;padding:8px 14px;font-size:13px;margin-top:0}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;align-items:center;gap:13px;padding:13px;width:100%;text-align:left;cursor:pointer;margin-bottom:9px}
 .row:active{transform:scale(.985)}
-.ic{width:42px;height:42px;flex:0 0 42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:21px;background:linear-gradient(135deg,rgba(155,107,255,.45),rgba(61,155,255,.45))}
-.inf{flex:1;min-width:0}.inf b{display:block;font-size:14px}.inf small{display:block;font-size:12px;color:var(--mu);margin-top:2px}
-.ar{color:var(--mu);font-size:20px;font-style:normal}
-.bk{background:none;border:0;color:var(--so);font:inherit;font-size:14px;padding:2px 0;margin-bottom:8px;cursor:pointer}
+.ic{width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(47,91,211,.35),rgba(60,211,211,.30));border:1px solid var(--edge);color:var(--tx)}
+.ic svg{width:22px;height:22px}
+.inf{flex:1;min-width:0}.inf b{display:block;font-size:15px}.inf small{display:block;font-size:12.5px;color:var(--mu);margin-top:2px}
+.ar{color:var(--mu);font-size:22px;font-style:normal}
+.bk{background:none;border:0;color:var(--tq);font-size:14px;font-weight:600;padding:2px 0;margin-bottom:10px;cursor:pointer}
 .eh{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
-.eh small{display:block;font-size:11px;color:var(--mu);margin-top:2px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-input[type=range]{width:100%;accent-color:#9b6bff;margin:8px 0 2px}
-.sc{display:flex;justify-content:space-between;font-size:10px;color:var(--mu)}
-.sv{text-align:center;font-size:26px;font-weight:800}.sv small{font-size:12px;font-weight:400;color:var(--mu)}
-.pl{margin-top:8px;font-size:13px;color:var(--mu)}.pl b{color:var(--cy)}
-.tag{font-size:11px;font-weight:700;padding:4px 8px;border-radius:9px;background:var(--gs);color:var(--so);white-space:nowrap;height:fit-content}
-.bal{text-align:center;padding:18px}.bal small{color:var(--mu)}.am{font-size:30px;font-weight:800;margin-top:4px}
+.eh small{display:block;font-size:12px;color:var(--mu);margin-top:2px;font-weight:400}
+.sw2{width:42px;height:24px;border-radius:999px;background:var(--field);border:1px solid var(--edge);position:relative;flex:0 0 auto}
+.sw2:after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--mu);transition:transform .2s}
+.sw2.on{background:linear-gradient(120deg,var(--lapis),var(--tq))}.sw2.on:after{transform:translateX(18px);background:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.g2 .lb{margin-bottom:5px;font-size:12px}
+input[type=range]{width:100%;accent-color:var(--tq);margin:8px 0 2px}
+.sc{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mu)}
+.sv{text-align:center;font:600 28px/1.1 var(--disp)}.sv small{font:400 12px var(--font);color:var(--mu)}
+.pl{margin-top:10px;font-size:13.5px;color:var(--mu)}.pl b{color:var(--tx)}
+
+/* darajalar */
+.tiers{display:grid;gap:7px}
+.tier{display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border-radius:15px;border:1px solid var(--edge);background:var(--field);text-align:left;cursor:pointer;width:100%}
+.tier .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--mu);flex:0 0 auto;margin-top:2px}
+.tier.on{border-color:var(--tq);background:var(--glass2)}
+.tier.on .dot{border-color:var(--tq);background:radial-gradient(circle,var(--tq) 45%,transparent 50%)}
+.tier b{display:flex;justify-content:space-between;gap:8px;font-size:14.5px}
+.tier b span{color:var(--gold);font-weight:700;white-space:nowrap}
+.tier small{display:block;color:var(--mu);font-size:12.5px;margin-top:3px;line-height:1.4}
+.tier:disabled{opacity:.45;cursor:not-allowed}
+
+/* o'zim yozaman */
+.own{display:grid;gap:8px;margin-top:10px}
+.ownr{display:flex;gap:8px;align-items:flex-start}
+.ownr .n{flex:0 0 26px;height:26px;margin-top:9px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--glass2);border:1px solid var(--edge)}
+.ownr textarea{min-height:56px}
+.ownr .x{flex:0 0 30px;height:30px;margin-top:7px;border-radius:10px;border:1px solid var(--edge);background:var(--glass);color:var(--mu);cursor:pointer}
+
+/* shablonlar */
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tg button{padding:6px;border-radius:14px;border:1px solid var(--edge);background:var(--field);cursor:pointer;text-align:left}
+.tg button.on{border-color:var(--tq);background:var(--glass2);box-shadow:0 0 0 1px var(--tq)}
+.tg span.nm{display:block;font-size:12px;font-weight:600;color:var(--tx);margin:5px 2px 1px}
+.th{position:relative;aspect-ratio:16/9;border-radius:9px;overflow:hidden}
+.th i{position:absolute;display:block}
+.th .l{left:14%;height:5%;border-radius:2px;opacity:.55}
+.th .t{left:14%;top:26%;width:52%;height:9%;border-radius:2px}
+.th .k{left:14%;top:15%;width:20%;height:5%;border-radius:2px}
+
+/* tarix va profil */
+.tag{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--glass2);color:var(--tq);white-space:nowrap;height:fit-content}
+.bal{text-align:center;padding:18px}.bal small{color:var(--mu)}.am{font:600 30px/1.2 var(--disp);margin-top:6px}
 .pay{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.pay button{padding:9px 4px;border-radius:12px;border:1px solid var(--ln);background:var(--g);color:var(--tx);font:inherit;font-size:12px;font-weight:600;cursor:pointer;line-height:1.3}
-.pay button.alt{border-color:var(--so);background:var(--gs);color:var(--tx)}
-.pay button:disabled{opacity:.45;cursor:not-allowed}
-.pay small{font-size:10px;color:var(--mu);font-weight:400}
-.ab{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln)}.ab:last-child{border:0}
-.ab small{display:block;font-size:11px;color:var(--mu);margin-top:2px}
-.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:400px;display:grid;grid-template-columns:repeat(3,1fr);padding:6px;background:var(--dk);border:1px solid var(--ln);border-radius:20px;z-index:20;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-.dock button{background:none;border:0;color:var(--mu);font:inherit;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;border-radius:14px}
-.dock i{font-style:normal;font-size:18px}
-.dock button.on{color:var(--tx);background:var(--gs)}
-.md{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:50}.md.on{display:flex}
-.sh2{width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px;background:var(--bg2);border-top:1px solid var(--ln)}
-.card-box{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;background:var(--fd);border:1px solid var(--ln);margin-top:6px}
+.pay button{padding:10px 4px;border-radius:13px;border:1px solid var(--edge);background:var(--glass);font-size:12.5px;font-weight:600;cursor:pointer;line-height:1.3}
+.pay button.alt{border-color:var(--tq);background:var(--glass2)}
+.pay button:disabled{opacity:.4;cursor:not-allowed}
+.pay small{font-size:10.5px;color:var(--mu);font-weight:400}
+.ab{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid var(--edge)}.ab:last-child{border:0}
+.ab small{display:block;font-size:12px;color:var(--mu);margin-top:2px}
+
+/* pastki menyu */
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:400px;display:grid;grid-template-columns:repeat(3,1fr);padding:6px;border-radius:22px;z-index:20}
+.dock button{background:none;border:0;color:var(--mu);font-size:11.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:16px}
+.dock svg{width:21px;height:21px}
+.dock button.on{color:var(--tx);background:var(--glass2)}
+
+/* oynalar */
+.md{position:fixed;inset:0;background:rgba(3,8,22,.55);display:none;align-items:flex-end;justify-content:center;z-index:50;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}.md.on{display:flex}
+.sh2{width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));background:var(--sheet);border-top:1px solid var(--edge)}
+.lng{display:grid;gap:6px;margin:8px 0 4px}
+.lng button{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--edge);background:var(--glass);cursor:pointer;font-size:15px;font-weight:600}
+.lng button.on{border-color:var(--tq);background:var(--glass2)}
+.lng small{color:var(--mu);font-weight:500;font-size:12px}
+.card-box{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 12px;border-radius:13px;background:var(--field);border:1px solid var(--edge);margin-top:6px}
 .card-num{font-weight:700;font-size:15px;letter-spacing:.5px}
-.copy-btn{padding:6px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--gs);color:var(--tx);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
-.pv-img{display:none;width:100%;max-height:170px;object-fit:contain;border-radius:12px;margin-top:8px;background:var(--fd);border:1px solid var(--ln)}.pv-img.on{display:block}
+.pv-img{display:none;width:100%;max-height:170px;object-fit:contain;border-radius:12px;margin-top:8px;background:var(--field);border:1px solid var(--edge)}.pv-img.on{display:block}
 .pv{height:110px;border-radius:12px;padding:10px;font-size:11px;line-height:1.5;margin-bottom:6px;overflow:hidden}
 .pv.oddiy{background:#fff;color:#111;font-family:"Times New Roman",serif}
 .pv.klassik{background:#fff;color:#1F3A5F;font-family:Georgia,serif;border-top:6px solid #1F3A5F}
-.pv.zamonaviy{background:linear-gradient(135deg,#6C4BFF,#3D9BFF);color:#fff;font-family:Arial,sans-serif}
+.pv.zamonaviy{background:linear-gradient(135deg,#2F5BD3,#2EC4C9);color:#fff;font-family:Arial,sans-serif}
+
+/* tayyorlash jarayoni */
+.po{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(3,8,22,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.po.on{display:flex}
+.pob{width:100%;max-width:360px;padding:26px 22px;text-align:center}
+.pob svg{width:64px;height:64px;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(60,211,211,0))}50%{transform:scale(1.07);filter:drop-shadow(0 0 16px rgba(60,211,211,.55))}}
+.stg{margin:16px 0 4px;font:600 16px/1.35 var(--disp)}
+.bar{height:6px;border-radius:999px;background:var(--field);overflow:hidden;margin:14px 0 10px}
+.bar i{display:block;height:100%;width:8%;border-radius:999px;background:linear-gradient(90deg,var(--lapis),var(--tq));transition:width 1.2s ease}
+@media (prefers-reduced-motion:reduce){.pob svg{animation:none}.bar i{transition:none}.sw2:after{transition:none}}
 .screen{display:none}.screen.on{display:block}
 </style>
 </head>
 <body>
-<button class="fab" id="themeBtn" onclick="theme()">☾</button>
-<div class="mb" id="mb">Balans: —</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs><linearGradient id="yg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F5BD3"/><stop offset="1" stop-color="#2EC4C9"/></linearGradient></defs>
+ <symbol id="ylogo" viewBox="0 0 64 64"><rect width="64" height="64" rx="17" fill="url(#yg)"/><path d="M18 17 32 33 46 17M32 33v16" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="50" cy="12" r="4.5" fill="#F0C35A"/></symbol>
+ <symbol id="i-pr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/></symbol>
+ <symbol id="i-rf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 15h7M9 19h4"/></symbol>
+ <symbol id="i-mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h4"/></symbol>
+ <symbol id="i-il" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 14h9"/></symbol>
+ <symbol id="i-ko" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3M3 7h2M3 12h2M3 17h2"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+</svg>
+
+<header class="top">
+ <div class="brand" aria-label="YordamchiAi"><svg><use href="#ylogo"/></svg><span>ordamchi<b>Ai</b></span></div>
+ <div class="tools">
+  <button class="chip" id="mb" onclick="show('profile')">—</button>
+  <button class="tb ln" id="langBtn" onclick="langOpen()" aria-label="Til">UZ</button>
+  <button class="tb" id="themeBtn" onclick="theme()">☾</button>
+ </div>
+</header>
+
 <div class="app">
+<div class="banner" id="offline" style="display:none"></div>
 <section id="home" class="screen on">
-  <h1 id="greet">Assalomu alaykum!</h1>
-  <p class="sub" id="sub"></p>
-  <div class="gl seg c2" id="roles"></div>
-  <div class="gl card" id="free" style="margin-top:10px"></div>
-  <div class="lb" style="margin:14px 2px 8px">Yo'nalishlar</div>
-  <div id="types"></div>
+ <h1 id="greet"></h1>
+ <p class="sub" id="sub"></p>
+ <div class="seg c2" id="roles"></div>
+ <div id="free" style="margin-top:10px"></div>
+ <div class="sec" id="worksL"></div>
+ <div id="types"></div>
 </section>
 <section id="form" class="screen">
-  <button class="bk" onclick="show('home')">‹ Orqaga</button>
-  <h2 id="ft"></h2>
-  <div id="fb"></div>
-  <div class="nt" id="ld" style="display:none">Tayyorlanmoqda, biroz kuting...</div>
-  <div id="out"></div>
+ <button class="bk" id="backB" onclick="show('home')"></button>
+ <h2 id="ft"></h2>
+ <div id="fb"></div>
+ <div id="out"></div>
 </section>
 <section id="history" class="screen">
-  <div class="lb">Barcha ishlar</div>
-  <div id="hl"></div>
+ <div class="sec" id="histT" style="margin-top:4px"></div>
+ <div id="hl"></div>
 </section>
 <section id="profile" class="screen">
-  <div class="gl card"><b id="pn">Foydalanuvchi</b><div class="sub" id="pu" style="margin:3px 0 0">Telegram orqali kirgan</div></div>
-  <div class="lb">Mening rolim</div>
-  <div class="gl seg c2" id="roles2"></div>
-  <div class="gl card bal" style="margin-top:10px"><small>Umumiy balans</small><div class="am" id="am">—</div></div>
-  <div class="lb">Balansni to'ldirish</div>
-  <div class="gl card">
-    <div class="pay">
-      <button onclick="stars(50)">⭐ 50<br><small>10 000 so'm</small></button>
-      <button onclick="stars(100)">⭐ 100<br><small>20 000 so'm</small></button>
-      <button onclick="stars(200)">⭐ 200<br><small>40 000 so'm</small></button>
-    </div>
-    <div class="pay" style="margin-top:6px">
-      <button class="alt" onclick="openPayModal()">💳 Karta / Chek<br><small>Qo'lda tekshiruv</small></button>
-      <button disabled>Click</button><button disabled>Payme</button>
-    </div>
-    <div class="nt">Telegram Stars ishlaydi (1 Star = 200 so'm) yoki Karta orqali chek yuborishingiz mumkin.</div>
+ <div class="gl card"><b id="pn"></b><div class="sub" id="pu" style="margin:3px 0 0"></div></div>
+ <div class="sec" id="myRole"></div>
+ <div class="seg c2" id="roles2"></div>
+ <div class="gl card bal" style="margin-top:10px"><small id="totBal"></small><div class="am" id="am">—</div></div>
+ <div class="sec" id="topUpT"></div>
+ <div class="gl card">
+  <div class="pay">
+   <button onclick="stars(50)">⭐ 50<br><small id="s50"></small></button>
+   <button onclick="stars(100)">⭐ 100<br><small id="s100"></small></button>
+   <button onclick="stars(200)">⭐ 200<br><small id="s200"></small></button>
   </div>
-  <div class="gl card" id="gift"></div>
-  <button class="btn gh" onclick="fikr()">💬 Fikr bildirish</button>
-  <div class="lb" style="margin-top:14px">Haqida</div>
-  <div class="gl card">
-    <div class="ab"><span>🤖</span><div><b>AI versiyasi</b><small>Claude Sonnet 5.5</small></div></div>
-    <div class="ab"><span>📝</span><div><b>Talaba Yordamchi</b><small>Prezentatsiya, referat, mustaqil ish, konspekt va ilmiy ish. Javobni o'zingiz tekshiring.</small></div></div>
-    <div class="ab"><span>📄</span><div><b>Huquqiy ma'lumot</b><small>Oferta va maxfiylik siyosati tez orada shu yerda bo'ladi.</small></div></div>
+  <div class="pay" style="margin-top:6px">
+   <button class="alt" onclick="openPayModal()"><span id="cardPay"></span><br><small id="manual"></small></button>
+   <button disabled>Click<br><small class="soon"></small></button><button disabled>Payme<br><small class="soon"></small></button>
   </div>
+  <div class="nt" id="starsNote"></div>
+ </div>
+ <div class="gl card" id="gift"></div>
+ <button class="btn gh" id="fbB" onclick="fikr()"></button>
+ <div class="sec" id="aboutT"></div>
+ <div class="gl card">
+  <div class="ab"><span>🤖</span><div><b>AI</b><small>Claude (Anthropic)</small></div></div>
+  <div class="ab"><span>📝</span><div><b>YordamchiAi</b><small id="aboutD"></small></div></div>
+  <div class="ab"><span>📄</span><div><b id="legalT"></b><small id="legalD"></small></div></div>
+ </div>
 </section>
 </div>
 
 <div class="md" id="pm" onclick="if(event.target===this)closePayModal()">
-  <div class="sh2">
-    <h3 style="margin:0 0 6px">Karta orqali to'lov va chek</h3>
-    <p class="sub" style="margin:0 0 12px">Summani o'tkazing va to'lov cheki rasmini yuboring.</p>
-    <label class="lb">To'lov summasi</label>
-    <div class="chips" id="amtChips" style="margin-bottom:8px">
-      <button type="button" class="on" data-amt="10000" onclick="pickAmt(10000,this)">10 000 so'm</button>
-      <button type="button" data-amt="20000" onclick="pickAmt(20000,this)">20 000 so'm</button>
-      <button type="button" data-amt="40000" onclick="pickAmt(40000,this)">40 000 so'm</button>
-    </div>
-    <input type="number" id="payAmt" value="10000" min="1000" step="500" placeholder="Summa (so'mda)" style="margin-bottom:10px">
-    <label class="lb">Karta raqami (Karta egasi: Kambarov Abdukadirdjon)</label>
-    <div class="card-box" style="margin-bottom:10px">
-      <span class="card-num" id="cardNum">5614681858282514</span>
-      <button type="button" class="copy-btn" onclick="copyCard()">Nusxalash</button>
-    </div>
-    <label class="lb">To'lov cheki rasmi</label>
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-  <input type="file" id="receiptFile" accept="image/*" style="display:none" onchange="handleReceiptChange(this)">
-  <button type="button" class="btn gh" style="width:auto;padding:8px 14px" onclick="document.getElementById('receiptFile').click()">Chek tanlash</button>
-  <span id="receiptFileName" class="sub" style="margin:0">Chek tanlanmagan</span>
-</div>
-<img id="receiptPreview" class="pv-img" alt="Cek rasmi">
-    <label class="lb" style="margin-top:10px">Izoh (ixtiyoriy)</label>
-    <input type="text" id="receiptNote" placeholder="Masalan: O'tkazma vaqti yoki ismingiz" style="margin-bottom:12px">
-    <button type="button" class="btn" id="sendReceiptBtn" onclick="submitReceipt()">Chekni yuborish</button>
-    <button type="button" class="btn gh" onclick="closePayModal()">Yopish</button>
+ <div class="sh2">
+  <h3 id="payT"></h3>
+  <p class="sub" id="payD"></p>
+  <label class="lb" id="amtL"></label>
+  <div class="chips" id="amtChips" style="margin-bottom:8px">
+   <button type="button" class="on" onclick="pickAmt(10000,this)">10 000</button>
+   <button type="button" onclick="pickAmt(20000,this)">20 000</button>
+   <button type="button" onclick="pickAmt(40000,this)">40 000</button>
   </div>
+  <input type="number" id="payAmt" value="10000" min="1000" step="500" style="margin-bottom:10px">
+  <label class="lb" id="cardL"></label>
+  <div class="card-box" style="margin-bottom:10px">
+   <span class="card-num" id="cardNum">5614681858282514</span>
+   <button type="button" class="btn gh sm" id="copyB" onclick="copyCard()"></button>
+  </div>
+  <label class="lb" id="rcL"></label>
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+   <input type="file" id="receiptFile" accept="image/*" style="display:none" onchange="handleReceiptChange(this)">
+   <button type="button" class="btn gh sm" id="pickB" onclick="document.getElementById('receiptFile').click()"></button>
+   <span id="receiptFileName" class="nt" style="margin:0"></span>
+  </div>
+  <img id="receiptPreview" class="pv-img" alt="">
+  <label class="lb" style="margin-top:12px" id="noteL"></label>
+  <input type="text" id="receiptNote" style="margin-bottom:12px">
+  <button type="button" class="btn" id="sendReceiptBtn" onclick="submitReceipt()"></button>
+  <button type="button" class="btn gh" onclick="closePayModal()" data-t="close"></button>
+ </div>
 </div>
+<div class="md" id="dm" onclick="if(event.target===this)dmClose()"><div class="sh2"><h3 id="dmT"></h3><div id="dc"></div><button class="btn gh" onclick="dmClose()" data-t="close"></button></div></div>
+<div class="md" id="lm" onclick="if(event.target===this)langClose()"><div class="sh2"><h3 id="lmT"></h3><div class="lng" id="lngs"></div><button class="btn gh" onclick="langClose()" data-t="close"></button></div></div>
+<div class="po" id="po" role="status" aria-live="polite"><div class="gl pob"><svg><use href="#ylogo"/></svg><div class="stg" id="stg"></div><div class="bar"><i id="barI"></i></div><div class="nt" id="poD" style="margin:0"></div></div></div>
 
-<div class="md" id="dm" onclick="if(event.target===this)dmClose()"><div class="sh2"><h3 style="margin:0 0 10px">Dizaynlar</h3><div id="dc"></div><button class="btn gh" onclick="dmClose()">Yopish</button></div></div>
-<nav class="dock">
-  <button class="on" data-g="home"><i>🏠</i>Asosiy</button>
-  <button data-g="history"><i>🗂</i>Ishlar</button>
-  <button data-g="profile"><i>👤</i>Profil</button>
+<nav class="dock gl">
+ <button class="on" data-g="home"><svg><use href="#i-home"/></svg><span data-t="home"></span></button>
+ <button data-g="history"><svg><use href="#i-list"/></svg><span data-t="hist"></span></button>
+ <button data-g="profile"><svg><use href="#i-user"/></svg><span data-t="prof"></span></button>
 </nav>
+
 <script>
 const API="https://talabayordamchi.duckdns.org",tg=window.Telegram&&window.Telegram.WebApp;
 const CARD_NUMBER="5614681858282514";
@@ -175,94 +282,179 @@ const $=id=>document.getElementById(id);
 const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt=n=>Number(n).toLocaleString("en-US").replace(/,/g," ")+" so'm";
+
+/* ===== tillar ===== */
+const UI_LANGS=[["uz","UZ","Oʻzbekcha","lotin"],["uz_yangi","ÖZ","Özbekça","yangi alifbo"],["qq","QQ","Qaraqalpaqsha",""],["ru","RU","Русский",""],["en","EN","English",""],["de","DE","Deutsch",""]];
+const SL_LANGS=[["uz","Oʻzbekcha"],["uz_yangi","Özbekça (yangi)"],["uz_kirill","Ўзбекча (кирилл)"],["qq","Qaraqalpaqsha"],["ru","Русский"],["en","English"],["de","Deutsch"]];
+const YANGI=[[/O['‘’ʻʼ`]/g,"Ö"],[/o['‘’ʻʼ`]/g,"ö"],[/G['‘’ʻʼ`]/g,"Ğ"],[/g['‘’ʻʼ`]/g,"ğ"],[/S[Hh]/g,"Ş"],[/sh/g,"ş"],[/C[Hh]/g,"Ç"],[/ch/g,"ç"]];
+const yangi=s=>YANGI.reduce((a,[r,v])=>a.replace(r,v),String(s));
+const I={
+uz:{greet:"Assalomu alaykum!",greetN:"Salom, {n}!",subT:"Bugun qaysi ishni tayyorlaymiz?",subO:"Dars uchun nimani tayyorlaymiz?",roleT:"🎓 Talaba",roleO:"👩‍🏫 O'qituvchi",works:"Nima tayyorlaymiz?",freeT:"🎁 Birinchi ish bepul",freeD:"Bepul prezentatsiya Oddiy darajada tayyorlanadi. Bu imkoniyat bir marta beriladi.",balT:"Balans",balD:"Keyingi ishlar balansdan yechiladi.",back:"‹ Orqaga",home:"Asosiy",hist:"Ishlar",prof:"Profil",
+ depth:"Chuqurlik",tierL:"Daraja",volume:"Hajm",length:"Uzunlik",
+ priceS:"10 slaydgacha {p}. Har 5 slayd +{s}.",priceD:"10 betgacha {p}. Har 5 bet +{s}.",
+ topicPh:"Mavzuni aniq yozing",modeL:"Mavzu qanday yoziladi?",modeS:"Qisqa va aniq",modeLg:"Batafsil",longL:"Slaydlar nima haqida bo'lsin?",longPh:"Masalan: 1365-yil Samarqand mudofaasi. Sarbadorlar harakati, Mavlonzoda va Abu Bakr Kalaviy, mo'g'ullarga qarshi kurash va uning natijalari.",longH:"AI reja va slaydlarni shu tavsifga qarab tuzadi.",
+ textL:"Slayd matni",aiW:"AI yozadi",iW:"O'zim yozaman",ownH:"Har slayd uchun qisqa matn yozing. AI uni kengaytiradi, dars rejasi, asosiy tushunchalar, qiziqarli faktlar, bugungi ish va xulosani o'zi qo'shadi.",ownPh:"Bu slayd nima haqida? 1–3 gap",addS:"+ Slayd qo'shish",ownTot:"Jami {t} slayd: sizniki {n} ta, AI {a} ta qo'shadi.",
+ slL:"Slayd tili",slH:"Mavzuni istalgan tilda yozishingiz mumkin, slaydlar tanlangan tilda chiqadi.",count:"Slaydlar soni",pages:"Nechta bet kerak?",unitS:"slayd",unitP:"bet",priceW:"Narx",freeW:"Birinchi ish bepul",fmtL:"Fayl formati",
+ tplL:"Slayd shabloni",tplAI:"AI tanlasin",tplMe:"O'zim tanlayman",tplAIH:"AI mavzuga qarab mos shablonni o'zi tanlaydi.",dsL:"Dizayn",dsV:"Namunalarni katta ko'rish",dsT:"Dizaynlar",close:"Yopish",
+ person:"Shaxsiy ma'lumot",personD:"Titul sahifasiga chiqadi",go:"Tayyorlash",goP:"Tayyorlash · {p}",goF:"Tayyorlash (bepul)",
+ timeN:"Fayl 1–3 daqiqada tayyor bo'ladi va Telegram chatingizga keladi. Ilovani yopsangiz ham ish davom etadi.",aiWarn:"AI xato qilishi mumkin. Topshirishdan oldin matnni o'qib chiqing.",lockF:"Birinchi bepul ish Oddiy darajada. Keyingi ishlarda hamma darajalar ochiq.",
+ progT:"Tayyorlanmoqda",progD:"Ilovani yopsangiz ham fayl chatga keladi.",done:"✅ Tayyor",newW:"Yangi ish",fbk:"💬 Fikr bildirish",homeB:"Asosiy sahifa",
+ eTopic:"Avval mavzuni yozing.",eTopicL:"Mavzu 300 belgidan oshmasin. Batafsil ma'lumotni «Batafsil» bo'limiga yozing.",eLong:"Tavsifni yozing (kamida bir-ikki gap).",eOwn:"Kamida 2 ta slayd matnini yozing.",eTg:"Ilovani Telegram ichidan oching.",eBal:"Balans yetarli emas: {p} kerak.",topUp:"Balansni to'ldirish",e503:"Xizmat vaqtincha ishlamayapti. Balansingizdan pul yechilmadi, birozdan keyin qayta urinib ko'ring.",eNet:"Javob kelmadi. Fayl baribir tayyorlanayotgan bo'lishi mumkin: 5 daqiqa ichida chatni tekshiring. Qayta bosishdan oldin balansingizga qarang.",eGen:"Ish tayyorlanmadi. Balansingizdan pul yechilmadi. Qayta urinib ko'ring.",e400:"So'rovda xato: {d}",
+ histT:"Barcha ishlar",histE:"Hali ishlar yo'q. Birinchi ishni Asosiy bo'limidan boshlang.",tagC:"Chek",tagF:"Bepul",tagP:"Balansdan",payW:"💳 To'lov",workW:"Ish",
+ user:"Foydalanuvchi",viaTg:"Telegram orqali kirgan",myRole:"Mening rolim",totBal:"Umumiy balans",topUpT:"Balansni to'ldirish",cardPay:"💳 Karta / Chek",manual:"Qo'lda tekshiruv",starsN:"Telegram Stars (1 Star = 200 so'm) yoki karta orqali chek yuboring.",soon:"tez orada",giftF:"🎁 1 marta bepul",giftFD:"Birinchi ishingiz bepul (prezentatsiya Oddiy darajada).",giftU:"✔️ Bepul imkoniyat ishlatilgan",aboutT:"Haqida",aboutD:"Prezentatsiya, referat, mustaqil ish, konspekt va ilmiy ish. Natijani o'zingiz tekshiring.",legalT:"Huquqiy ma'lumot",legalD:"Oferta va maxfiylik siyosati tez orada shu yerda bo'ladi.",
+ payT:"Karta orqali to'lov",payD:"Summani o'tkazing va to'lov cheki rasmini yuboring.",amtL:"To'lov summasi",cardL:"Karta raqami (egasi: Kambarov Abdukadirdjon)",copy:"Nusxalash",copied:"Karta raqami nusxalandi",rcL:"To'lov cheki rasmi",pick:"Chek tanlash",noFile:"Chek tanlanmagan",noteL:"Izoh (ixtiyoriy)",noteP:"Masalan: o'tkazma vaqti yoki ismingiz",send:"Chekni yuborish",sending:"Yuborilmoqda...",minAmt:"Kamida 1 000 so'm kiriting.",needF:"To'lov cheki rasmini tanlang.",bigF:"Rasm 10 MB dan katta. Kichikroq rasm tanlang.",sent:"Chek yuborildi. Admin tasdiqlagach balansingiz yangilanadi.",sentBot:"Ma'lumot botga yuborildi. Chek rasmini bot chatiga ham jo'nating.",noSrv:"Serverga ulanib bo'lmadi. Qayta urinib ko'ring.",payLinkE:"To'lov havolasi yaratilmadi.",genE:"Xato yuz berdi.",
+ langT:"Ilova tili",offline:"Ilovani Telegram ichidan oching: balans va to'lov faqat u yerda ishlaydi.",cur:"so'm",
+ ST:["Reja tuzilmoqda","Matn yozilmoqda","Faktlar tekshirilmoqda","Rasmlar tanlanmoqda","Fayl yig'ilmoqda"],
+ T:{prezentatsiya:["Prezentatsiya","Reja, rasmlar va manbalar bilan slaydlar","Prezentatsiya mavzusi"],referat:["Referat","Reja, boblar va adabiyotlar","Referat mavzusi"],mustaqil:["Mustaqil ish","Savollar va javoblar","Mustaqil ish mavzusi"],ilmiy:["Ilmiy ish","Dolzarblik, maqsad, metodika","Ilmiy ish mavzusi"],konspekt:["Ma'ruza konspekti","Tayyor konspekt","Ma'ruza mavzusi"]},
+ Z:{Qisqa:"Qisqa","O'rta":"O'rta",Batafsil:"Batafsil",Yengil:"Yengil",Chuqur:"Chuqur",Oddiy:"Oddiy","O'rtacha":"O'rtacha",Premium:"Premium"},
+ TD:{Oddiy:"Tez va qisqa matn, manbalarsiz.","O'rtacha":"Internetdan tekshirilgan faktlar, qiziqarli faktlar va manbalar.",Premium:"O'rtacha + kuchli AI muharriri faktlar va imloni qayta tekshiradi, matn chuqurroq."},
+ PF:{ism:"Ism",fam:"Familiya",uni:"Universitet",fan:"Fan nomi",guruh:"Guruh",yonalish:"Yo'nalish",kafedra:"Kafedra",lavozim:"Lavozim"},
+ DG:{oddiy:"Oddiy",klassik:"Klassik",zamonaviy:"Zamonaviy"},PV:["Mavzu nomi","1. Kirish","Asosiy matn namunasi shu uslubda chiqadi.","2. Asosiy qism"]},
+ru:{greet:"Здравствуйте!",greetN:"Привет, {n}!",subT:"Что подготовим сегодня?",subO:"Что подготовим к уроку?",roleT:"🎓 Студент",roleO:"👩‍🏫 Преподаватель",works:"Что подготовим?",freeT:"🎁 Первая работа бесплатно",freeD:"Бесплатная презентация делается на уровне «Простой». Даётся один раз.",balT:"Баланс",balD:"Следующие работы оплачиваются с баланса.",back:"‹ Назад",home:"Главная",hist:"Работы",prof:"Профиль",
+ depth:"Глубина",tierL:"Уровень",volume:"Объём",length:"Длина",
+ priceS:"До 10 слайдов {p}. Каждые 5 слайдов +{s}.",priceD:"До 10 страниц {p}. Каждые 5 страниц +{s}.",
+ topicPh:"Точно напишите тему",modeL:"Как описать тему?",modeS:"Коротко и точно",modeLg:"Подробно",longL:"О чём должны быть слайды?",longPh:"Например: оборона Самарканда в 1365 году. Движение сарбадаров, Мавлоназаде и Абу Бакр Калави, борьба с моголами и её итоги.",longH:"ИИ составит план и слайды по этому описанию.",
+ textL:"Текст слайдов",aiW:"Пишет ИИ",iW:"Напишу сам",ownH:"Напишите короткий текст для каждого слайда. ИИ расширит его и сам добавит план урока, основные понятия, интересные факты, работу на уроке и выводы.",ownPh:"О чём этот слайд? 1–3 предложения",addS:"+ Добавить слайд",ownTot:"Всего {t} слайдов: ваших {n}, ИИ добавит {a}.",
+ slL:"Язык слайдов",slH:"Тему можно написать на любом языке, слайды будут на выбранном.",count:"Количество слайдов",pages:"Сколько страниц нужно?",unitS:"слайдов",unitP:"стр.",priceW:"Цена",freeW:"Первая работа бесплатно",fmtL:"Формат файла",
+ tplL:"Шаблон слайдов",tplAI:"Выберет ИИ",tplMe:"Выберу сам",tplAIH:"ИИ сам подберёт шаблон под тему.",dsL:"Дизайн",dsV:"Посмотреть образцы",dsT:"Дизайны",close:"Закрыть",
+ person:"Личные данные",personD:"Выводятся на титульный лист",go:"Подготовить",goP:"Подготовить · {p}",goF:"Подготовить (бесплатно)",
+ timeN:"Файл будет готов через 1–3 минуты и придёт в чат Telegram. Можно закрыть приложение — работа продолжится.",aiWarn:"ИИ может ошибаться. Прочитайте текст перед сдачей.",lockF:"Первая бесплатная работа — на уровне «Простой». Дальше доступны все уровни.",
+ progT:"Готовим",progD:"Даже если закрыть приложение, файл придёт в чат.",done:"✅ Готово",newW:"Новая работа",fbk:"💬 Оставить отзыв",homeB:"На главную",
+ eTopic:"Сначала напишите тему.",eTopicL:"Тема — не длиннее 300 символов. Подробности напишите в разделе «Подробно».",eLong:"Напишите описание (хотя бы пару предложений).",eOwn:"Напишите текст хотя бы для 2 слайдов.",eTg:"Откройте приложение внутри Telegram.",eBal:"Недостаточно средств: нужно {p}.",topUp:"Пополнить баланс",e503:"Сервис временно не работает. Деньги не списаны, попробуйте чуть позже.",eNet:"Ответ не пришёл. Файл, возможно, всё равно готовится: проверьте чат в течение 5 минут. Перед повторным нажатием посмотрите баланс.",eGen:"Работа не подготовлена. Деньги не списаны. Попробуйте ещё раз.",e400:"Ошибка в запросе: {d}",
+ histT:"Все работы",histE:"Работ пока нет. Начните первую на главной.",tagC:"Чек",tagF:"Бесплатно",tagP:"С баланса",payW:"💳 Оплата",workW:"Работа",
+ user:"Пользователь",viaTg:"Вход через Telegram",myRole:"Моя роль",totBal:"Общий баланс",topUpT:"Пополнение баланса",cardPay:"💳 Карта / Чек",manual:"Ручная проверка",starsN:"Telegram Stars (1 Star = 200 сум) или отправьте чек оплаты картой.",soon:"скоро",giftF:"🎁 1 раз бесплатно",giftFD:"Первая работа бесплатно (презентация уровня «Простой»).",giftU:"✔️ Бесплатная работа использована",aboutT:"О приложении",aboutD:"Презентации, рефераты, самостоятельные работы, конспекты и научные работы. Проверяйте результат.",legalT:"Правовая информация",legalD:"Оферта и политика конфиденциальности скоро появятся здесь.",
+ payT:"Оплата картой",payD:"Переведите сумму и отправьте фото чека.",amtL:"Сумма оплаты",cardL:"Номер карты (владелец: Kambarov Abdukadirdjon)",copy:"Копировать",copied:"Номер карты скопирован",rcL:"Фото чека",pick:"Выбрать чек",noFile:"Чек не выбран",noteL:"Комментарий (необязательно)",noteP:"Например: время перевода или ваше имя",send:"Отправить чек",sending:"Отправляем...",minAmt:"Введите не меньше 1 000 сум.",needF:"Выберите фото чека.",bigF:"Фото больше 10 МБ. Выберите поменьше.",sent:"Чек отправлен. Баланс обновится после проверки админом.",sentBot:"Данные отправлены боту. Отправьте фото чека и в чат бота.",noSrv:"Не удалось подключиться к серверу. Попробуйте ещё раз.",payLinkE:"Не удалось создать ссылку на оплату.",genE:"Произошла ошибка.",
+ langT:"Язык приложения",offline:"Откройте приложение в Telegram: баланс и оплата работают только там.",cur:"сум",
+ ST:["Составляем план","Пишем текст","Проверяем факты","Подбираем картинки","Собираем файл"],
+ T:{prezentatsiya:["Презентация","Слайды с планом, картинками и источниками","Тема презентации"],referat:["Реферат","План, главы и литература","Тема реферата"],mustaqil:["Самостоятельная работа","Вопросы и ответы","Тема самостоятельной работы"],ilmiy:["Научная работа","Актуальность, цель, методика","Тема научной работы"],konspekt:["Конспект лекции","Готовый конспект","Тема лекции"]},
+ Z:{Qisqa:"Кратко","O'rta":"Средне",Batafsil:"Подробно",Yengil:"Легко",Chuqur:"Глубоко",Oddiy:"Простой","O'rtacha":"Средний",Premium:"Премиум"},
+ TD:{Oddiy:"Быстро и кратко, без источников.","O'rtacha":"Факты из интернета, интересные факты и источники.",Premium:"Средний + сильный ИИ-редактор перепроверяет факты и орфографию, текст глубже."},
+ PF:{ism:"Имя",fam:"Фамилия",uni:"Университет",fan:"Предмет",guruh:"Группа",yonalish:"Направление",kafedra:"Кафедра",lavozim:"Должность"},
+ DG:{oddiy:"Простой",klassik:"Классический",zamonaviy:"Современный"},PV:["Название темы","1. Введение","Так будет выглядеть основной текст.","2. Основная часть"]},
+en:{greet:"Hello!",greetN:"Hi, {n}!",subT:"What shall we prepare today?",subO:"What shall we prepare for class?",roleT:"🎓 Student",roleO:"👩‍🏫 Teacher",works:"What do you need?",freeT:"🎁 First job is free",freeD:"The free presentation is made at the Basic level. You get it once.",balT:"Balance",balD:"Next jobs are paid from your balance.",back:"‹ Back",home:"Home",hist:"Jobs",prof:"Profile",
+ depth:"Depth",tierL:"Level",volume:"Length",length:"Length",
+ priceS:"Up to 10 slides {p}. Every 5 more slides +{s}.",priceD:"Up to 10 pages {p}. Every 5 more pages +{s}.",
+ topicPh:"Write the topic precisely",modeL:"How do you want to describe it?",modeS:"Short and precise",modeLg:"Detailed",longL:"What should the slides cover?",longPh:"For example: the defense of Samarkand in 1365. The Sarbadar movement, Mavlonzoda and Abu Bakr Kalaviy, the struggle against the Mongols and its results.",longH:"The AI builds the plan and slides from this description.",
+ textL:"Slide text",aiW:"AI writes",iW:"I'll write it",ownH:"Write a short text for each slide. The AI expands it and adds the lesson plan, key concepts, fun facts, today's tasks and the conclusion.",ownPh:"What is this slide about? 1–3 sentences",addS:"+ Add slide",ownTot:"{t} slides in total: {n} yours, the AI adds {a}.",
+ slL:"Slide language",slH:"You can write the topic in any language; slides come out in the chosen one.",count:"Number of slides",pages:"How many pages?",unitS:"slides",unitP:"pages",priceW:"Price",freeW:"First job is free",fmtL:"File format",
+ tplL:"Slide template",tplAI:"Let AI choose",tplMe:"I'll choose",tplAIH:"The AI picks a template that fits the topic.",dsL:"Design",dsV:"View samples",dsT:"Designs",close:"Close",
+ person:"Personal details",personD:"Shown on the title page",go:"Prepare",goP:"Prepare · {p}",goF:"Prepare (free)",
+ timeN:"The file is ready in 1–3 minutes and arrives in your Telegram chat. You can close the app; the job keeps running.",aiWarn:"AI can make mistakes. Read the text before you hand it in.",lockF:"The first free job uses the Basic level. All levels open after that.",
+ progT:"Preparing",progD:"Even if you close the app, the file arrives in the chat.",done:"✅ Ready",newW:"New job",fbk:"💬 Send feedback",homeB:"Home",
+ eTopic:"Write the topic first.",eTopicL:"Keep the topic under 300 characters. Put details in the Detailed section.",eLong:"Write the description (at least a couple of sentences).",eOwn:"Write text for at least 2 slides.",eTg:"Open the app inside Telegram.",eBal:"Not enough balance: {p} needed.",topUp:"Top up balance",e503:"The service is temporarily down. No money was charged; try again a bit later.",eNet:"No response. The file may still be on its way: check the chat within 5 minutes. Check your balance before trying again.",eGen:"The job failed. No money was charged. Please try again.",e400:"Request error: {d}",
+ histT:"All jobs",histE:"No jobs yet. Start your first one on the Home tab.",tagC:"Receipt",tagF:"Free",tagP:"From balance",payW:"💳 Payment",workW:"Job",
+ user:"User",viaTg:"Signed in with Telegram",myRole:"My role",totBal:"Total balance",topUpT:"Top up",cardPay:"💳 Card / Receipt",manual:"Manual check",starsN:"Telegram Stars (1 Star = 200 UZS) or send a card payment receipt.",soon:"soon",giftF:"🎁 1 free job",giftFD:"Your first job is free (Basic-level presentation).",giftU:"✔️ Free job used",aboutT:"About",aboutD:"Presentations, essays, assignments, lecture notes and research papers. Check the result yourself.",legalT:"Legal",legalD:"Terms of service and privacy policy will appear here soon.",
+ payT:"Pay by card",payD:"Transfer the amount and send a photo of the receipt.",amtL:"Amount",cardL:"Card number (holder: Kambarov Abdukadirdjon)",copy:"Copy",copied:"Card number copied",rcL:"Receipt photo",pick:"Choose receipt",noFile:"No receipt chosen",noteL:"Comment (optional)",noteP:"For example: transfer time or your name",send:"Send receipt",sending:"Sending...",minAmt:"Enter at least 1 000 UZS.",needF:"Choose a receipt photo.",bigF:"The photo is over 10 MB. Choose a smaller one.",sent:"Receipt sent. Your balance updates after the admin confirms it.",sentBot:"Details sent to the bot. Also send the receipt photo to the bot chat.",noSrv:"Couldn't reach the server. Try again.",payLinkE:"Couldn't create the payment link.",genE:"Something went wrong.",
+ langT:"App language",offline:"Open the app inside Telegram: balance and payments only work there.",cur:"UZS",
+ ST:["Building the plan","Writing the text","Checking facts","Choosing images","Assembling the file"],
+ T:{prezentatsiya:["Presentation","Slides with a plan, images and sources","Presentation topic"],referat:["Essay","Outline, chapters and references","Essay topic"],mustaqil:["Assignment","Questions and answers","Assignment topic"],ilmiy:["Research paper","Relevance, aim, methods","Research topic"],konspekt:["Lecture notes","Ready-made notes","Lecture topic"]},
+ Z:{Qisqa:"Short","O'rta":"Medium",Batafsil:"Detailed",Yengil:"Light",Chuqur:"Deep",Oddiy:"Basic","O'rtacha":"Standard",Premium:"Premium"},
+ TD:{Oddiy:"Fast, short text, no sources.","O'rtacha":"Facts checked online, fun facts and sources.",Premium:"Standard + a strong AI editor rechecks facts and spelling, deeper text."},
+ PF:{ism:"First name",fam:"Last name",uni:"University",fan:"Subject",guruh:"Group",yonalish:"Program",kafedra:"Department",lavozim:"Position"},
+ DG:{oddiy:"Plain",klassik:"Classic",zamonaviy:"Modern"},PV:["Topic title","1. Introduction","This is how the body text will look.","2. Main part"]},
+de:{greet:"Guten Tag!",greetN:"Hallo, {n}!",subT:"Was bereiten wir heute vor?",subO:"Was bereiten wir für den Unterricht vor?",roleT:"🎓 Student",roleO:"👩‍🏫 Lehrkraft",works:"Was brauchen Sie?",freeT:"🎁 Erste Arbeit kostenlos",freeD:"Die kostenlose Präsentation wird in der Stufe „Einfach“ erstellt. Nur einmal.",balT:"Guthaben",balD:"Weitere Arbeiten werden vom Guthaben bezahlt.",back:"‹ Zurück",home:"Start",hist:"Arbeiten",prof:"Profil",
+ depth:"Tiefe",tierL:"Stufe",volume:"Umfang",length:"Länge",
+ priceS:"Bis 10 Folien {p}. Je 5 weitere Folien +{s}.",priceD:"Bis 10 Seiten {p}. Je 5 weitere Seiten +{s}.",
+ topicPh:"Thema genau angeben",modeL:"Wie beschreiben Sie das Thema?",modeS:"Kurz und genau",modeLg:"Ausführlich",longL:"Worum sollen die Folien gehen?",longPh:"Zum Beispiel: die Verteidigung Samarkands 1365. Die Sarbadar-Bewegung, Mavlonzoda und Abu Bakr Kalaviy, der Kampf gegen die Mongolen und seine Folgen.",longH:"Die KI erstellt Plan und Folien nach dieser Beschreibung.",
+ textL:"Folientext",aiW:"KI schreibt",iW:"Ich schreibe selbst",ownH:"Schreiben Sie zu jeder Folie einen kurzen Text. Die KI erweitert ihn und ergänzt Unterrichtsplan, Grundbegriffe, interessante Fakten, Aufgaben und Fazit.",ownPh:"Worum geht es auf dieser Folie? 1–3 Sätze",addS:"+ Folie hinzufügen",ownTot:"Insgesamt {t} Folien: {n} von Ihnen, die KI ergänzt {a}.",
+ slL:"Sprache der Folien",slH:"Das Thema darf in jeder Sprache stehen, die Folien kommen in der gewählten.",count:"Anzahl der Folien",pages:"Wie viele Seiten?",unitS:"Folien",unitP:"Seiten",priceW:"Preis",freeW:"Erste Arbeit kostenlos",fmtL:"Dateiformat",
+ tplL:"Folienvorlage",tplAI:"KI wählt",tplMe:"Selbst wählen",tplAIH:"Die KI wählt eine passende Vorlage zum Thema.",dsL:"Design",dsV:"Beispiele ansehen",dsT:"Designs",close:"Schließen",
+ person:"Persönliche Angaben",personD:"Erscheinen auf der Titelseite",go:"Erstellen",goP:"Erstellen · {p}",goF:"Erstellen (kostenlos)",
+ timeN:"Die Datei ist in 1–3 Minuten fertig und kommt in Ihren Telegram-Chat. Sie können die App schließen, die Arbeit läuft weiter.",aiWarn:"KI kann Fehler machen. Lesen Sie den Text vor der Abgabe.",lockF:"Die erste kostenlose Arbeit nutzt die Stufe „Einfach“. Danach sind alle Stufen offen.",
+ progT:"Wird erstellt",progD:"Auch wenn Sie die App schließen, kommt die Datei in den Chat.",done:"✅ Fertig",newW:"Neue Arbeit",fbk:"💬 Feedback geben",homeB:"Startseite",
+ eTopic:"Bitte zuerst das Thema angeben.",eTopicL:"Das Thema darf höchstens 300 Zeichen haben. Details gehören in „Ausführlich“.",eLong:"Bitte eine Beschreibung schreiben (mindestens ein, zwei Sätze).",eOwn:"Bitte Text für mindestens 2 Folien schreiben.",eTg:"Öffnen Sie die App in Telegram.",eBal:"Guthaben reicht nicht: {p} nötig.",topUp:"Guthaben aufladen",e503:"Der Dienst ist vorübergehend nicht verfügbar. Es wurde nichts abgebucht, bitte später erneut versuchen.",eNet:"Keine Antwort. Die Datei wird eventuell trotzdem erstellt: prüfen Sie den Chat in den nächsten 5 Minuten. Prüfen Sie vor einem neuen Versuch Ihr Guthaben.",eGen:"Die Arbeit wurde nicht erstellt. Es wurde nichts abgebucht. Bitte erneut versuchen.",e400:"Fehler in der Anfrage: {d}",
+ histT:"Alle Arbeiten",histE:"Noch keine Arbeiten. Starten Sie die erste auf der Startseite.",tagC:"Beleg",tagF:"Kostenlos",tagP:"Vom Guthaben",payW:"💳 Zahlung",workW:"Arbeit",
+ user:"Nutzer",viaTg:"Über Telegram angemeldet",myRole:"Meine Rolle",totBal:"Gesamtguthaben",topUpT:"Guthaben aufladen",cardPay:"💳 Karte / Beleg",manual:"Manuelle Prüfung",starsN:"Telegram Stars (1 Star = 200 UZS) oder Beleg einer Kartenzahlung senden.",soon:"bald",giftF:"🎁 1× kostenlos",giftFD:"Ihre erste Arbeit ist kostenlos (Präsentation, Stufe „Einfach“).",giftU:"✔️ Kostenlose Arbeit genutzt",aboutT:"Über die App",aboutD:"Präsentationen, Referate, Hausarbeiten, Vorlesungsnotizen und wissenschaftliche Arbeiten. Prüfen Sie das Ergebnis selbst.",legalT:"Rechtliches",legalD:"AGB und Datenschutzerklärung erscheinen bald hier.",
+ payT:"Zahlung per Karte",payD:"Überweisen Sie den Betrag und senden Sie ein Foto des Belegs.",amtL:"Betrag",cardL:"Kartennummer (Inhaber: Kambarov Abdukadirdjon)",copy:"Kopieren",copied:"Kartennummer kopiert",rcL:"Foto des Belegs",pick:"Beleg wählen",noFile:"Kein Beleg gewählt",noteL:"Kommentar (optional)",noteP:"Zum Beispiel: Uhrzeit der Überweisung oder Ihr Name",send:"Beleg senden",sending:"Wird gesendet...",minAmt:"Mindestens 1 000 UZS eingeben.",needF:"Bitte ein Foto des Belegs wählen.",bigF:"Das Foto ist größer als 10 MB. Bitte ein kleineres wählen.",sent:"Beleg gesendet. Das Guthaben wird nach Prüfung durch den Admin aktualisiert.",sentBot:"Daten an den Bot gesendet. Senden Sie das Belegfoto auch in den Bot-Chat.",noSrv:"Keine Verbindung zum Server. Bitte erneut versuchen.",payLinkE:"Zahlungslink konnte nicht erstellt werden.",genE:"Ein Fehler ist aufgetreten.",
+ langT:"App-Sprache",offline:"Öffnen Sie die App in Telegram: Guthaben und Zahlungen funktionieren nur dort.",cur:"UZS",
+ ST:["Plan wird erstellt","Text wird geschrieben","Fakten werden geprüft","Bilder werden gewählt","Datei wird zusammengestellt"],
+ T:{prezentatsiya:["Präsentation","Folien mit Plan, Bildern und Quellen","Thema der Präsentation"],referat:["Referat","Gliederung, Kapitel und Literatur","Thema des Referats"],mustaqil:["Hausarbeit","Fragen und Antworten","Thema der Hausarbeit"],ilmiy:["Wissenschaftliche Arbeit","Relevanz, Ziel, Methodik","Thema der Arbeit"],konspekt:["Vorlesungsnotizen","Fertige Notizen","Thema der Vorlesung"]},
+ Z:{Qisqa:"Kurz","O'rta":"Mittel",Batafsil:"Ausführlich",Yengil:"Leicht",Chuqur:"Tief",Oddiy:"Einfach","O'rtacha":"Standard",Premium:"Premium"},
+ TD:{Oddiy:"Schnell und kurz, ohne Quellen.","O'rtacha":"Online geprüfte Fakten, interessante Fakten und Quellen.",Premium:"Standard + ein starker KI-Lektor prüft Fakten und Rechtschreibung erneut, tieferer Text."},
+ PF:{ism:"Vorname",fam:"Nachname",uni:"Universität",fan:"Fach",guruh:"Gruppe",yonalish:"Studiengang",kafedra:"Lehrstuhl",lavozim:"Position"},
+ DG:{oddiy:"Schlicht",klassik:"Klassisch",zamonaviy:"Modern"},PV:["Titel des Themas","1. Einleitung","So sieht der Haupttext aus.","2. Hauptteil"]},
+qq:{greet:"Assalawma áleykum!",greetN:"Sálem, {n}!",subT:"Búgin qaysı jumıstı tayarlaymız?",subO:"Sabaq ushın neni tayarlaymız?",roleT:"🎓 Student",roleO:"👩‍🏫 Oqıtıwshı",works:"Neni tayarlaymız?",freeT:"🎁 Birinshi jumıs biypul",freeD:"Biypul prezentaciya Ápiwayı dárejede tayarlanadı. Bul múmkinshilik bir ret beriledi.",balT:"Balans",balD:"Keyingi jumıslar balanstan alınadı.",back:"‹ Artqa",home:"Bas bet",hist:"Jumıslar",prof:"Profil",
+ depth:"Tereńlik",tierL:"Dáreje",volume:"Kólem",length:"Uzınlıq",
+ priceS:"10 slaydqa shekem {p}. Hár 5 slayd +{s}.",priceD:"10 betke shekem {p}. Hár 5 bet +{s}.",
+ topicPh:"Temanı anıq jazıń",modeL:"Tema qalay jazıladı?",modeS:"Qısqa hám anıq",modeLg:"Tolıq",longL:"Slaydlar ne haqqında bolsın?",longPh:"Mısalı: 1365-jılı Samarqand qorǵanıwı. Sarbadarlar háreketi, Mawlanzada hám Abu Bakr Kalaviy, moǵollarǵa qarsı gúres hám onıń nátiyjeleri.",longH:"AI reje hám slaydlardı usı táriypke qarap dúzedi.",
+ textL:"Slayd teksti",aiW:"AI jazadı",iW:"Ózim jazaman",ownH:"Hár slayd ushın qısqa tekst jazıń. AI onı keńeytedi, sabaq rejesi, tiykarǵı túsinikler, qızıqlı faktlar, búgingi jumıs hám juwmaqtı ózi qosadı.",ownPh:"Bul slayd ne haqqında? 1–3 gáp",addS:"+ Slayd qosıw",ownTot:"Barlıǵı {t} slayd: sizdiki {n}, AI {a} slayd qosadı.",
+ slL:"Slayd tili",slH:"Temanı qálegen tilde jazıwıńız múmkin, slaydlar tańlanǵan tilde shıǵadı.",count:"Slaydlar sanı",pages:"Neshe bet kerek?",unitS:"slayd",unitP:"bet",priceW:"Bahası",freeW:"Birinshi jumıs biypul",fmtL:"Fayl formatı",
+ tplL:"Slayd shablonı",tplAI:"AI tańlasın",tplMe:"Ózim tańlayman",tplAIH:"AI temaǵa qarap sáykes shablondı ózi tańlaydı.",dsL:"Dizayn",dsV:"Úlgilerdi úlken kóriw",dsT:"Dizaynlar",close:"Jabıw",
+ person:"Jeke maǵlıwmat",personD:"Titul betine shıǵadı",go:"Tayarlaw",goP:"Tayarlaw · {p}",goF:"Tayarlaw (biypul)",
+ timeN:"Fayl 1–3 minutta tayın boladı hám Telegram chatıńızǵa keledi. Qosımshanı jawıp qoysańız da jumıs dawam etedi.",aiWarn:"AI qátelesiwi múmkin. Tapsırıwdan aldın tekstti oqıp shıǵıń.",lockF:"Birinshi biypul jumıs Ápiwayı dárejede. Keyingi jumıslarda barlıq dárejeler ashıq.",
+ progT:"Tayarlanbaqta",progD:"Qosımshanı jawıp qoysańız da fayl chatqa keledi.",done:"✅ Tayın",newW:"Jańa jumıs",fbk:"💬 Pikir bildiriw",homeB:"Bas bet",
+ eTopic:"Aldın temanı jazıń.",eTopicL:"Tema 300 belgiden aspawı kerek. Tolıq maǵlıwmattı «Tolıq» bólimine jazıń.",eLong:"Táriypti jazıń (keminde bir-eki gáp).",eOwn:"Keminde 2 slayd tekstin jazıń.",eTg:"Qosımshanı Telegram ishinen ashıń.",eBal:"Balans jetkiliksiz: {p} kerek.",topUp:"Balanstı toltırıw",e503:"Xızmet waqtınsha islemey tur. Balansıńızdan pul alınbadı, birazdan soń qayta urınıp kóriń.",eNet:"Juwap kelmedi. Fayl bári bir tayarlanıp atırǵan bolıwı múmkin: 5 minut ishinde chattı tekseriń. Qayta basıwdan aldın balansıńızǵa qarań.",eGen:"Jumıs tayarlanbadı. Balansıńızdan pul alınbadı. Qayta urınıp kóriń.",e400:"Sorawda qáte: {d}",
+ histT:"Barlıq jumıslar",histE:"Ele jumıslar joq. Birinshi jumıstı Bas betten baslań.",tagC:"Chek",tagF:"Biypul",tagP:"Balanstan",payW:"💳 Tólem",workW:"Jumıs",
+ user:"Paydalanıwshı",viaTg:"Telegram arqalı kirgen",myRole:"Meniń rolim",totBal:"Ulıwma balans",topUpT:"Balanstı toltırıw",cardPay:"💳 Karta / Chek",manual:"Qolda tekseriw",starsN:"Telegram Stars (1 Star = 200 sum) yamasa karta arqalı chek jiberiń.",soon:"tez arada",giftF:"🎁 1 ret biypul",giftFD:"Birinshi jumısıńız biypul (prezentaciya Ápiwayı dárejede).",giftU:"✔️ Biypul múmkinshilik paydalanılǵan",aboutT:"Haqqında",aboutD:"Prezentaciya, referat, óz betinshe jumıs, konspekt hám ilimiy jumıs. Nátiyjeni ózińiz tekseriń.",legalT:"Huqıqıy maǵlıwmat",legalD:"Oferta hám qupıyalıq siyasatı tez arada usı jerde boladı.",
+ payT:"Karta arqalı tólew",payD:"Summanı ótkeriń hám tólem chegi súwretin jiberiń.",amtL:"Tólem summası",cardL:"Karta nomeri (iyesi: Kambarov Abdukadirdjon)",copy:"Kóshiriw",copied:"Karta nomeri kóshirildi",rcL:"Tólem chegi súwreti",pick:"Chek tańlaw",noFile:"Chek tańlanbaǵan",noteL:"Túsindirme (májbúriy emes)",noteP:"Mısalı: ótkeriw waqtı yamasa atıńız",send:"Chekti jiberiw",sending:"Jiberilmekte...",minAmt:"Keminde 1 000 sum kiritiń.",needF:"Tólem chegi súwretin tańlań.",bigF:"Súwret 10 MB tan úlken. Kishirek súwret tańlań.",sent:"Chek jiberildi. Admin tastıyıqlaǵannan soń balansıńız jańalanadı.",sentBot:"Maǵlıwmat botqa jiberildi. Chek súwretin bot chatına da jiberiń.",noSrv:"Serverge jalǵanıw múmkin bolmadı. Qayta urınıp kóriń.",payLinkE:"Tólem siltemesi jaratılmadı.",genE:"Qáte júz berdi.",
+ langT:"Qosımsha tili",offline:"Qosımshanı Telegram ishinen ashıń: balans hám tólem tek sol jerde isleydi.",cur:"sum",
+ ST:["Reje dúzilmekte","Tekst jazılmaqta","Faktlar tekserilmekte","Súwretler tańlanbaqta","Fayl jıynalmaqta"],
+ T:{prezentatsiya:["Prezentaciya","Reje, súwretler hám derekler menen slaydlar","Prezentaciya teması"],referat:["Referat","Reje, baplar hám ádebiyatlar","Referat teması"],mustaqil:["Óz betinshe jumıs","Sorawlar hám juwaplar","Óz betinshe jumıs teması"],ilmiy:["Ilimiy jumıs","Áhmiyeti, maqseti, metodikası","Ilimiy jumıs teması"],konspekt:["Lekciya konspekti","Tayın konspekt","Lekciya teması"]},
+ Z:{Qisqa:"Qısqa","O'rta":"Orta",Batafsil:"Tolıq",Yengil:"Jeńil",Chuqur:"Tereń",Oddiy:"Ápiwayı","O'rtacha":"Ortasha",Premium:"Premium"},
+ TD:{Oddiy:"Tez hám qısqa tekst, dereksiz.","O'rtacha":"Internetten tekserilgen faktlar, qızıqlı faktlar hám derekler.",Premium:"Ortasha + kúshli AI redaktorı faktlar menen imlanı qayta tekseredi, tekst tereńirek."},
+ PF:{ism:"Atı",fam:"Familiyası",uni:"Universitet",fan:"Pán atı",guruh:"Topar",yonalish:"Baǵdarı",kafedra:"Kafedra",lavozim:"Lawazımı"},
+ DG:{oddiy:"Ápiwayı",klassik:"Klassik",zamonaviy:"Zamanagóy"},PV:["Tema atı","1. Kirisiw","Tiykarǵı tekst úlgisi usı stilde shıǵadı.","2. Tiykarǵı bólim"]}
+};
+let LANG=ls("ya_til",null);
+if(!LANG){const lc=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.language_code)||navigator.language||"uz";LANG=/^ru/.test(lc)?"ru":/^en/.test(lc)?"en":/^de/.test(lc)?"de":/^kaa/.test(lc)?"qq":"uz"}
+const base=()=>LANG==="uz_yangi"?"uz":LANG;
+function t(k,v){let s=I[base()][k];if(s==null)s=I.uz[k];if(s==null)return k;if(LANG==="uz_yangi")s=yangi(s);if(v)for(const x in v)s=s.split("{"+x+"}").join(v[x]);return s}
+function ta(g){let s=I[base()][g]||I.uz[g]||[];return LANG==="uz_yangi"?s.map(yangi):s}
+function tx(g,k){let s=(I[base()][g]||{})[k];if(s==null)s=(I.uz[g]||{})[k];if(s==null)s=k;return LANG==="uz_yangi"?(Array.isArray(s)?s.map(yangi):yangi(s)):s}
+const fmt=n=>Number(n).toLocaleString("en-US").replace(/,/g," ")+" "+t("cur");
+
+/* ===== holat ===== */
 const S={role:ls("talaba_rol","talaba"),hist:ls("talaba_tarix",[]),person:ls("talaba_shaxsiy",{}),me:{free_used:true,balance:0,ok:false}};
-let st=null;
+let st=null,busy=false;
 const bt=()=>S.me.ok?fmt(S.me.balance):"—";
 $("cardNum").textContent=CARD_NUMBER;
 const T={
- referat:{n:"Referat",i:"📝",h:"Reja, boblar va adabiyotlar",q:"Referat mavzusi",zl:"Chuqurlik",z:["Qisqa","O'rta","Batafsil"],u:"bet",p:1,d:1,f:1},
- prezentatsiya:{n:"Prezentatsiya",i:"📊",h:"Rasmli, mavzuga mos slaydlar",q:"Prezentatsiya mavzusi",zl:"Uslub",z:["Oddiy","O'rtacha","Premium"],u:"slayd",p:1,s:1},
- mustaqil:{n:"Mustaqil ish",i:"📚",h:"Savollar va javoblar",q:"Mustaqil ish mavzusi",zl:"Chuqurlik",z:["Yengil","O'rta","Chuqur"],u:"bet",p:1,d:1,f:1},
- ilmiy:{n:"Ilmiy ish",i:"🔬",h:"Dolzarblik, maqsad, metodika",q:"Ilmiy ish mavzusi",zl:"Hajm",z:["Qisqa","O'rta","Batafsil"],u:"bet"},
- konspekt:{n:"Ma'ruza konspekti",i:"📖",h:"Tayyor konspekt",q:"Ma'ruza mavzusi",zl:"Uzunlik",z:["Qisqa","O'rta","Batafsil"],u:"bet"}
+ referat:{i:"i-rf",zl:"depth",z:["Qisqa","O'rta","Batafsil"],p:1,d:1,f:1},
+ prezentatsiya:{i:"i-pr",zl:"tierL",z:["Oddiy","O'rtacha","Premium"],p:1,s:1},
+ mustaqil:{i:"i-mi",zl:"depth",z:["Yengil","O'rta","Chuqur"],p:1,d:1,f:1},
+ ilmiy:{i:"i-il",zl:"volume",z:["Qisqa","O'rta","Batafsil"]},
+ konspekt:{i:"i-ko",zl:"length",z:["Qisqa","O'rta","Batafsil"]}
 };
 const RT={talaba:["prezentatsiya","mustaqil","referat"],oqituvchi:["prezentatsiya","mustaqil","ilmiy","konspekt"]};
-const PF={
- talaba:[["ism","Ism"],["fam","Familiya"],["uni","Universitet"],["fan","Fan nomi"],["guruh","Guruh"],["yonalish","Yo'nalish"]],
- oqituvchi:[["ism","Ism"],["fam","Familiya"],["uni","Universitet"],["kafedra","Kafedra"],["fan","Fan nomi"],["lavozim","Lavozim"]]
-};
-const DG=[["oddiy","Oddiy"],["klassik","Klassik"],["zamonaviy","Zamonaviy"]];
-const SH=[["business","Business","FFFFFF","1969B4","0D2344"],["gradient","Gradient","F7F5FF","B441DC","362496"],["minimal","Minimal","FFFFFF","B09169","303030"],["dark","Dark","0F0F14","CDA350","23232B"],["education","Education","FFFFFF","0091D2","0F3769"],["creative","Creative","FAEEFA","E641A0","491982"],["nature","Nature","EFF7EB","73A055","1E4B30"],["tech","Tech","051930","00BEDC","0B2540"],["elegant","Elegant","FFFFFF","7D91A5","324155"],["aurora","Aurora","EDF1FF","5091E6","1E2869"]];
+const PF={talaba:["ism","fam","uni","fan","guruh","yonalish"],oqituvchi:["ism","fam","uni","kafedra","fan","lavozim"]};
+const DG=["oddiy","klassik","zamonaviy"];
+/* [kalit, nom, fon, accent, accent2, matn, uslub] */
+const SH=[["business","Business","FFFFFF","1969B4","0D2344","0D2344","band"],["gradient","Gradient","F7F5FF","B441DC","362496","362496","frame"],["minimal","Minimal","FFFFFF","B09169","303030","303030","bar"],["dark","Dark","0F0F14","CDA350","CDA350","FFFFFF","bar"],["education","Education","FFFFFF","0091D2","0F3769","0F3769","band"],["creative","Creative","FAEEFA","E641A0","491982","491982","frame"],["nature","Nature","EFF7EB","73A055","1E4B30","1E4B30","bar"],["tech","Tech","051930","00BEDC","00BEDC","FFFFFF","frame"],["elegant","Elegant","FFFFFF","7D91A5","324155","324155","bar"],["aurora","Aurora","EDF1FF","5091E6","1E2869","1E2869","band"],
+ ["ocean","Ocean","F3F8FC","0A84C6","0B3954","0B3954","pill"],["sunset","Sunset","FFF7F0","E8602F","7A2E1F","5A2316","corner"],["royal","Royal Night","140D2B","F5C451","F5C451","FFFFFF","underline"],["mint","Mint","F0FAF7","0F9A8A","0E4D45","0E4D45","pill"],["coral","Coral","FFF5F3","E9454D","3A1D3B","3A1D3B","side"],["midnight","Midnight","0A0F1F","8B7BFF","5EE7FF","FFFFFF","stripe"],["sand","Sand","FBF7EF","A9772A","4A3520","3B2A19","underline"],["forest","Forest","0D1E17","7CD992","7CD992","FFFFFF","side"],["rose","Rose Gold","FFF7F8","BC5871","5A2A3A","4A2230","corner"],["slate","Slate","F5F7FA","2F6FEB","1E293B","1E293B","stripe"]];
+const OZIM_QOSH=5;
 const pDoc=p=>3990+Math.ceil(Math.max(0,p-10)/5)*2000;
 const pSl=(n,z)=>[3500,5500,7500][z||0]+Math.ceil(Math.max(0,n-10)/5)*(z==2?1500:1000);
-const price=()=>T[st.type].s?pSl(st.son,st.z):pDoc(st.son);
+const freeNow=()=>S.me.ok&&!S.me.free_used;
+const ownN=()=>st.slides.filter(x=>x.trim()).length;
+const slCount=()=>T[st.type].s&&st.own?Math.max(2,ownN())+OZIM_QOSH:st.son;
+const price=()=>T[st.type].s?pSl(slCount(),st.z):pDoc(st.son);
 
-function openPayModal(){$("pm").classList.add("on")}
-function closePayModal(){$("pm").classList.remove("on")}
-function pickAmt(val,btn){
- $("payAmt").value=val;
- document.querySelectorAll("#amtChips button").forEach(b=>b.classList.remove("on"));
- if(btn)btn.classList.add("on");
+/* ===== til va mavzu ===== */
+function applyStatic(){
+ document.documentElement.lang=LANG==="uz_yangi"?"uz":LANG==="qq"?"kaa":LANG;
+ $("langBtn").textContent=(UI_LANGS.find(x=>x[0]===LANG)||UI_LANGS[0])[1];
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+ const m={backB:"back",worksL:"works",histT:"histT",myRole:"myRole",totBal:"totBal",topUpT:"topUpT",cardPay:"cardPay",manual:"manual",fbB:"fbk",aboutT:"aboutT",aboutD:"aboutD",legalT:"legalT",legalD:"legalD",payT:"payT",payD:"payD",amtL:"amtL",cardL:"cardL",copyB:"copy",rcL:"rcL",pickB:"pick",noteL:"noteL",sendReceiptBtn:"send",dmT:"dsT",lmT:"langT",poD:"progD"};
+ for(const id in m)$(id).textContent=t(m[id]);
+ document.querySelectorAll(".soon").forEach(e=>e.textContent=t("soon"));
+ $("starsNote").textContent=t("starsN");
+ $("s50").textContent=fmt(10000);$("s100").textContent=fmt(20000);$("s200").textContent=fmt(40000);
+ $("receiptNote").placeholder=t("noteP");
+ if(!$("receiptFile").files||!$("receiptFile").files[0])$("receiptFileName").textContent=t("noFile");
+ const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
+ $("greet").textContent=u?t("greetN",{n:u.first_name}):t("greet");
+ $("pn").textContent=u?(u.first_name+(u.last_name?" "+u.last_name:"")):t("user");
+ $("pu").textContent=u&&u.username?"@"+u.username:t("viaTg");
+ const off=!(tg&&tg.initData);$("offline").style.display=off?"block":"none";$("offline").textContent=t("offline");
 }
-async function copyCard(){
- try{
-  await navigator.clipboard.writeText(CARD_NUMBER.replace(/\s+/g,""));
-  alert("Karta raqami nusxalandi");
- }catch(e){
-  alert("Karta raqami: "+CARD_NUMBER);
- }
-}
-function previewReceipt(input){
- const file=input.files&&input.files[0];
- const img=$("receiptPreview");
- if(!file){img.classList.remove("on");img.src="";return}
- const reader=new FileReader();
- reader.onload=e=>{img.src=e.target.result;img.classList.add("on")};
- reader.readAsDataURL(file);
-}
-async function submitReceipt(){
- const amount=Number($("payAmt").value||0);
- const file=$("receiptFile").files&&$("receiptFile").files[0];
- const note=$("receiptNote").value.trim();
- if(!amount||amount<1000)return alert("Kamida 1 000 so'm summa kiriting.");
- if(!file)return alert("Iltimos, to'lov cheki rasmini tanlang.");
- const btn=$("sendReceiptBtn");
- btn.disabled=true;btn.textContent="Yuborilmoqda...";
- const user=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user?tg.initDataUnsafe.user:null;
- try{
-  const fd=new FormData();
-  fd.append("amount",String(amount));
-  fd.append("card_number",CARD_NUMBER);
-  fd.append("note",note);
-  fd.append("receipt",file);
-  if(user)fd.append("user_id",String(user.id));
-  if(tg&&tg.initData)fd.append("initData",tg.initData);
-  const res=await fetch(API+"/api/payments/receipt",{method:"POST",body:fd});
-  if(!res.ok)throw new Error("Status "+res.status);
-  S.hist.unshift({type:"tolov",topic:"Chek ("+fmt(amount)+")",free:false,sana:new Date().toISOString().slice(0,16).replace("T"," ")});
-  sv("talaba_tarix",S.hist.slice(0,100));
-  alert("Chekingiz yuborildi! Admin tasdiqlagach, balansingiz yangilanadi.");
-  $("receiptFile").value="";$("receiptNote").value="";$("receiptPreview").classList.remove("on");
-  closePayModal();
-  await loadMe();
- }catch(err){
-  if(tg&&typeof tg.sendData==="function"){
-   tg.sendData(JSON.stringify({type:"receipt_payment",amount,note,file_name:file.name}));
-   alert("Ma'lumot botga yuborildi. Chek rasmini bot chatiga ham jo'nating.");
-   closePayModal();
-  }else{
-   alert("Serverga ulanib bo'lmadi. Qayta urinib ko'ring.");
-  }
- }finally{
-  btn.disabled=false;btn.textContent="Chekni yuborish";
- }
-}
-
+function setLang(l){saveF();LANG=l;sv("ya_til",l);applyStatic();rAll();if(st&&$("form").classList.contains("on"))rForm();langClose()}
+function langOpen(){$("lngs").innerHTML=UI_LANGS.map(([k,c,n,d])=>`<button class="${k===LANG?"on":""}" onclick="setLang('${k}')"><span>${n}</span><small>${c}${d?" · "+d:""}</small></button>`).join("");$("lm").classList.add("on")}
+function langClose(){$("lm").classList.remove("on")}
 function applyTheme(l){document.body.classList.toggle("light",l);$("themeBtn").textContent=l?"☀":"☾"}
 function theme(){const l=!document.body.classList.contains("light");sv("talaba_tema",l?"kunduzgi":"tungi");applyTheme(l)}
 function fikr(){const u="https://t.me/Abduqodir_AIadmin";if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,"_blank")}
 
+/* ===== ekranlar ===== */
 function show(id){
  document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));
  document.querySelectorAll(".dock button").forEach(b=>b.classList.toggle("on",b.dataset.g===id));
@@ -270,101 +462,171 @@ function show(id){
  scrollTo(0,0)
 }
 function rRoles(){
- const h=`<button class="${S.role==="talaba"?"on":""}" onclick="setRole('talaba')">🎓 Talaba</button><button class="${S.role==="oqituvchi"?"on":""}" onclick="setRole('oqituvchi')">👩‍🏫 O'qituvchi</button>`;
+ const h=`<button class="${S.role==="talaba"?"on":""}" onclick="setRole('talaba')">${t("roleT")}</button><button class="${S.role==="oqituvchi"?"on":""}" onclick="setRole('oqituvchi')">${t("roleO")}</button>`;
  $("roles").innerHTML=h;$("roles2").innerHTML=h;
- $("sub").textContent=S.role==="talaba"?"Bugun qaysi ishni tayyorlaymiz?":"Dars uchun nimani tayyorlaymiz?"
+ $("sub").textContent=S.role==="talaba"?t("subT"):t("subO")
 }
-function setRole(r){
- saveF();S.role=r;sv("talaba_rol",r);
- if(st&&!RT[r].includes(st.type)){st=null;show("home")}
- rHome();rProf();
- if(st&&$("form").classList.contains("on"))rForm()
-}
+function setRole(r){saveF();S.role=r;sv("talaba_rol",r);if(st&&!RT[r].includes(st.type)){st=null;show("home")}rHome();rProf();if(st&&$("form").classList.contains("on"))rForm()}
 function rHome(){
  rRoles();
- $("free").innerHTML=!S.me.free_used
-  ?`<b>🎁 Birinchi ish bepul</b><div class="nt" style="text-align:left">Bu imkoniyat faqat bir marta beriladi.</div>`
-  :`<b>💰 Balans: ${bt()}</b><div class="nt" style="text-align:left">Keyingi ishlar balansdan yechiladi.</div>`;
- $("types").innerHTML=RT[S.role].map(k=>`<button class="row gl" onclick="openF('${k}')"><div class="ic">${T[k].i}</div><div class="inf"><b>${T[k].n}</b><small>${T[k].h}</small></div><i class="ar">›</i></button>`).join("");
- $("mb").textContent="Balans: "+bt()
+ $("free").innerHTML=freeNow()
+  ?`<div class="gl card"><b>${t("freeT")}</b><div class="nt">${t("freeD")}</div></div>`
+  :`<div class="gl card"><b>${t("balT")}: ${bt()}</b><div class="nt">${t("balD")}</div></div>`;
+ $("types").innerHTML=RT[S.role].map(k=>{const v=tx("T",k);return `<button class="row gl" onclick="openF('${k}')"><div class="ic"><svg><use href="#${T[k].i}"/></svg></div><div class="inf"><b>${v[0]}</b><small>${v[1]}</small></div><i class="ar">›</i></button>`}).join("");
+ $("mb").textContent=bt()
 }
 function rHist(){
- $("hl").innerHTML=S.hist.length?S.hist.map(x=>`<div class="gl card"><div style="display:flex;justify-content:space-between;gap:8px"><div><b>${T[x.type]?T[x.type].i+" "+T[x.type].n:(x.type==="tolov"?"💳 To'lov":"Ish")}: ${esc(x.topic)}</b><div class="nt" style="text-align:left">${esc(x.sana||"")}</div></div><span class="tag">${x.type==="tolov"?"Chek":(x.free?"Bepul":"Balansdan")}</span></div></div>`).join(""):`<div class="nt" style="padding:30px">Hali ishlar yo'q.</div>`
+ $("hl").innerHTML=S.hist.length?S.hist.map(x=>{const nm=T[x.type]?tx("T",x.type)[0]:(x.type==="tolov"?t("payW"):t("workW"));return `<div class="gl card"><div style="display:flex;justify-content:space-between;gap:8px"><div><b>${esc(nm)}: ${esc(x.topic)}</b><div class="nt" style="margin-top:4px">${esc(x.sana||"")}</div></div><span class="tag">${x.type==="tolov"?t("tagC"):(x.free?t("tagF"):t("tagP"))}</span></div></div>`}).join(""):`<div class="gl card nt" style="text-align:center;padding:26px">${t("histE")}</div>`
 }
 function rProf(){
- rRoles();$("am").textContent=bt();$("mb").textContent="Balans: "+bt();
- $("gift").innerHTML=!S.me.free_used?`<b>🎁 1 marta bepul</b><div class="nt" style="text-align:left">Birinchi ishingiz bepul. Keyingi ishlar balansdan yechiladi.</div>`:`<b>✔️ Bepul imkoniyat ishlatilgan</b>`
+ rRoles();$("am").textContent=bt();$("mb").textContent=bt();
+ $("gift").innerHTML=freeNow()?`<b>${t("giftF")}</b><div class="nt">${t("giftFD")}</div>`:`<b>${t("giftU")}</b>`
 }
-function rAll(){rHome();rProf();if(st&&$("form").classList.contains("on")&&$("pl"))pr()}
+function rAll(){rHome();rProf();rHist();if(st&&$("form").classList.contains("on")&&$("pl"))pr()}
 
+/* ===== forma ===== */
 function openF(k){
- st={type:k,z:0,son:10,topic:"",pOn:1,fmt:"docx",dg:"oddiy",own:0,matn:"",shA:1,sh:"business"};
+ const sl=(SL_LANGS.find(x=>x[0]===LANG)||SL_LANGS[0])[0];
+ st={type:k,z:0,son:10,topic:"",pOn:1,fmt:"docx",dg:"oddiy",own:0,mode:0,long:"",slides:["","",""],shA:1,sh:"business",til:sl};
  $("out").innerHTML="";show("form");rForm()
 }
 function saveF(){
  if(!st)return;
- const t=$("f_t");if(t)st.topic=t.value;
- const m=$("f_m");if(m)st.matn=m.value;
- PF[S.role].forEach(([k])=>{const e=$("p_"+k);if(e)S.person[k]=e.value})
+ const tt=$("f_t");if(tt)st.topic=tt.value;
+ const lg=$("f_l");if(lg)st.long=lg.value;
+ st.slides=st.slides.map((v,i)=>{const e=$("o_"+i);return e?e.value:v});
+ PF[S.role].forEach(k=>{const e=$("p_"+k);if(e)S.person[k]=e.value})
 }
 function pk(k,v){saveF();st[k]=v;rForm()}
 function tgP(){saveF();st.pOn=st.pOn?0:1;rForm()}
 function sS(v){st.son=+v;$("sv").textContent=v;pr()}
+function addSl(){saveF();if(st.slides.length<25)st.slides.push("");rForm();const e=$("o_"+(st.slides.length-1));if(e)e.focus()}
+function delSl(i){saveF();if(st.slides.length>2)st.slides.splice(i,1);rForm()}
+function cntT(){const e=$("f_t");if(!e)return;const c=$("c_t");c.textContent=e.value.length+"/300";c.classList.toggle("over",e.value.length>300)}
+function cntL(){const e=$("f_l");if(!e)return;$("c_l").textContent=e.value.length+"/3000"}
+function ownUpd(){saveF();pr()}
 function pr(){
- const t=T[st.type],p=price();
- $("pl").innerHTML=(t.s?"Slayd":"Bet")+": <b>"+st.son+" "+t.u+"</b> · Narx: <b>"+(S.me.free_used?fmt(p):"Birinchi ish bepul")+"</b>";
- $("pn2").textContent=t.s?["Oddiy: 10 slaydgacha 3 500 so'm. Tez va qisqa matn, manbalarsiz. Har 5 slayd +1 000 so'm.","O'rtacha: 10 slaydgacha 5 500 so'm. Internetdan tekshirilgan faktlar, qiziqarli faktlar va manbalar. Har 5 slayd +1 000 so'm.","Premium: 10 slaydgacha 7 500 so'm. Eng kuchli AI yozadi: chuqur va aniq matn, manbalar bilan. Har 5 slayd +1 500 so'm."][st.z]:"10 betgacha 3 990 so'm. Har 5 bet +2 000 so'm.";
- $("go").textContent=S.me.free_used?"Tayyorlash — "+fmt(p):"Tayyorlash (bepul)"
+ const tp=T[st.type],p=price(),n=slCount();
+ const unit=tp.s?t("unitS"):t("unitP");
+ $("pl").innerHTML=`${tp.s?t("count"):t("pages")}: <b>${n} ${unit}</b> · ${t("priceW")}: <b>${freeNow()?t("freeW"):fmt(p)}</b>`;
+ $("pn2").textContent=tp.s?t("priceS",{p:fmt([3500,5500,7500][st.z]),s:fmt(st.z==2?1500:1000)}):t("priceD",{p:fmt(3990),s:fmt(2000)});
+ if($("ownTot")){const k=ownN();$("ownTot").textContent=t("ownTot",{t:k+OZIM_QOSH,n:k,a:OZIM_QOSH})}
+ $("go").textContent=freeNow()?t("goF"):t("goP",{p:fmt(p)})
+}
+function thumb(s){
+ const [k,n,bg,a,a2,tc,sty]=s,dark=parseInt(bg.slice(0,2),16)<60;
+ const ln=dark?"rgba(255,255,255,.35)":"rgba(0,0,0,.22)";
+ let h="";
+ if(sty==="band")h+=`<i style="left:0;top:0;width:100%;height:30%;background:#${a2}"></i><i class="k" style="background:#${a};top:8%"></i><i class="t" style="background:#fff;top:16%"></i>`;
+ else if(sty==="bar")h+=`<i style="left:0;top:0;width:3%;height:100%;background:#${a}"></i><i class="k" style="background:#${a}"></i><i class="t" style="background:#${tc}"></i>`;
+ else if(sty==="frame")h+=`<i style="left:14%;top:9%;width:8%;height:2.5%;background:#${a}"></i><i class="k" style="background:#${a}"></i><i class="t" style="background:#${tc}"></i>`;
+ else if(sty==="pill")h+=`<i class="k" style="background:#${a};border-radius:9px;height:7%;width:22%"></i><i class="t" style="background:#${tc}"></i><i style="left:14%;top:40%;width:72%;height:1.5%;background:${ln}"></i>`;
+ else if(sty==="corner")h+=`<i style="right:-14%;top:-30%;width:42%;aspect-ratio:1;border-radius:50%;background:#${a};opacity:.25"></i><i class="k" style="background:#${a}"></i><i class="t" style="background:#${tc}"></i>`;
+ else if(sty==="underline")h+=`<i class="k" style="background:#${a}"></i><i class="t" style="background:#${tc}"></i><i style="left:14%;top:39%;width:14%;height:3%;background:#${a}"></i>`;
+ else if(sty==="side")h+=`<i style="left:0;top:0;width:7%;height:100%;background:#${dark?"2a3b33":a2}"></i><i style="left:7%;top:0;width:1.5%;height:100%;background:#${a}"></i><i class="k" style="background:#${a}"></i><i class="t" style="background:#${tc}"></i>`;
+ else h+=`<i style="left:0;top:0;width:100%;height:4%;background:#${a}"></i><i style="left:0;top:4%;width:100%;height:1.5%;background:#${a2}"></i><i class="k" style="background:#${a}"></i><i class="t" style="background:#${tc}"></i>`;
+ h+=`<i class="l" style="top:52%;width:58%;background:${ln}"></i><i class="l" style="top:63%;width:50%;background:${ln}"></i><i class="l" style="top:74%;width:54%;background:${ln}"></i><i style="right:9%;top:50%;width:20%;height:32%;border-radius:3px;background:#${a};opacity:.5"></i>`;
+ return `<div class="th" style="background:#${bg}">${h}</div>`
 }
 function rForm(){
- const t=T[st.type];$("ft").textContent=t.n;$("out").innerHTML="";
- let h=`<div class="gl card"><label class="lb">${t.q}</label><textarea id="f_t" placeholder="Mavzuni aniq yozing">${esc(st.topic)}</textarea></div>`;
- if(t.p){
-  h+=`<div class="gl card"><div class="eh" onclick="tgP()"><div><b>Shaxsiy ma'lumot</b><small>Titulga chiqadi</small></div><input type="checkbox" ${st.pOn?"checked":""} tabindex="-1" style="pointer-events:none"></div>`;
-  if(st.pOn)h+=`<div class="g2">${PF[S.role].map(([k,l])=>`<div><label class="lb">${l}</label><input type="text" id="p_${k}" value="${esc(S.person[k]||"")}" placeholder="${l}"></div>`).join("")}</div>`;
+ const tp=T[st.type],v=tx("T",st.type);$("ft").textContent=v[0];$("out").innerHTML="";
+ if(tp.s&&freeNow())st.z=0;
+ let h="";
+ if(tp.s){
+  h+=`<div class="gl card"><label class="lb">${t("slL")}</label><div class="chips">${SL_LANGS.map(([k,n])=>`<button class="${st.til===k?"on":""}" onclick="pk('til','${k}')">${n}</button>`).join("")}</div><div class="nt">${t("slH")}</div></div>`;
+ }
+ h+=`<div class="gl card"><label class="lb" for="f_t">${v[2]}</label><textarea id="f_t" maxlength="300" style="min-height:64px" placeholder="${esc(t("topicPh"))}" oninput="cntT()">${esc(st.topic)}</textarea><div class="cnt" id="c_t">${st.topic.length}/300</div>`;
+ if(tp.s&&!st.own){
+  h+=`<label class="lb" style="margin-top:6px">${t("modeL")}</label><div class="seg c2"><button class="${!st.mode?"on":""}" onclick="pk('mode',0)">${t("modeS")}</button><button class="${st.mode?"on":""}" onclick="pk('mode',1)">${t("modeLg")}</button></div>`;
+  if(st.mode)h+=`<label class="lb" for="f_l" style="margin-top:12px">${t("longL")}</label><textarea id="f_l" maxlength="3000" style="min-height:130px" placeholder="${esc(t("longPh"))}" oninput="cntL()">${esc(st.long)}</textarea><div class="cnt" id="c_l">${st.long.length}/3000</div><div class="nt" style="margin-top:2px">${t("longH")}</div>`;
+ }
+ h+=`</div>`;
+ if(tp.s){
+  h+=`<div class="gl card"><label class="lb">${t("textL")}</label><div class="seg c2"><button class="${!st.own?"on":""}" onclick="pk('own',0)">${t("aiW")}</button><button class="${st.own?"on":""}" onclick="pk('own',1)">${t("iW")}</button></div>`;
+  if(st.own){
+   h+=`<div class="nt">${t("ownH")}</div><div class="own">${st.slides.map((x,i)=>`<div class="ownr"><span class="n">${i+1}</span><textarea id="o_${i}" maxlength="800" placeholder="${esc(t("ownPh"))}" oninput="ownUpd()">${esc(x)}</textarea>${st.slides.length>2?`<button class="x" onclick="delSl(${i})" aria-label="×">×</button>`:""}</div>`).join("")}</div>`;
+   if(st.slides.length<25)h+=`<button class="btn gh" onclick="addSl()">${t("addS")}</button>`;
+   h+=`<div class="nt" id="ownTot"></div>`;
+  }
+  h+=`</div>`;
+ }
+ if(tp.s){
+  h+=`<div class="gl card"><label class="lb">${t(tp.zl)}</label><div class="tiers">${tp.z.map((n,i)=>{const lock=freeNow()&&i>0;return `<button class="tier ${st.z===i?"on":""}" ${lock?"disabled":""} onclick="pk('z',${i})"><span class="dot"></span><span style="flex:1"><b>${tx("Z",n)}<span>${fmt([3500,5500,7500][i])}</span></b><small>${tx("TD",n)}</small></span></button>`}).join("")}</div>${freeNow()?`<div class="nt">${t("lockF")}</div>`:""}</div>`;
+ }else{
+  h+=`<div class="gl card"><label class="lb">${t(tp.zl)}</label><div class="seg c3">${tp.z.map((n,i)=>`<button class="${st.z===i?"on":""}" onclick="pk('z',${i})">${tx("Z",n)}</button>`).join("")}</div></div>`;
+ }
+ if(tp.p){
+  h+=`<div class="gl card"><div class="eh" onclick="tgP()" role="switch" aria-checked="${!!st.pOn}"><div><b>${t("person")}</b><small>${t("personD")}</small></div><span class="sw2 ${st.pOn?"on":""}"></span></div>`;
+  if(st.pOn)h+=`<div class="g2">${PF[S.role].map(k=>`<div><label class="lb" for="p_${k}">${tx("PF",k)}</label><input type="text" id="p_${k}" value="${esc(S.person[k]||"")}"></div>`).join("")}</div>`;
   h+=`</div>`
  }
- if(t.d)h+=`<div class="gl card"><label class="lb">Dizayn</label><div class="seg c3 in">${DG.map(([k,n])=>`<button class="${st.dg===k?"on":""}" onclick="pk('dg','${k}')">${n}</button>`).join("")}</div><button class="btn gh" onclick="dmOpen()">🔍 Namunalarni katta ko'rish</button></div>`;
- h+=`<div class="gl card"><label class="lb">${t.zl}</label><div class="seg c3 in">${t.z.map((n,i)=>`<button class="${st.z===i?"on":""}" onclick="pk('z',${i})">${n}</button>`).join("")}</div></div>`;
- if(t.s)h+=`<div class="gl card"><label class="lb">Slayd matni</label><div class="seg c2 in"><button class="${!st.own?"on":""}" onclick="pk('own',0)">AI yozadi</button><button class="${st.own?"on":""}" onclick="pk('own',1)">O'zim yozaman</button></div>${st.own?`<textarea id="f_m" style="margin-top:8px;min-height:130px" placeholder="Matningizni yozing. AI uni slaydlarga bo'ladi, rasm va jadval qo'shadi.">${esc(st.matn)}</textarea>`:""}</div>`;
- h+=`<div class="gl card"><label class="lb">${t.s?"Slaydlar soni":"Nechta bet kerak?"}</label><div class="sv"><span id="sv">${st.son}</span> <small>${t.u}</small></div><input type="range" min="5" max="50" step="5" value="${st.son}" oninput="sS(this.value)"><div class="sc">${[5,10,15,20,25,30,35,40,45,50].map(v=>`<span>${v}</span>`).join("")}</div><div class="pl" id="pl"></div><div class="nt" id="pn2"></div></div>`;
- if(t.f)h+=`<div class="gl card"><label class="lb">Fayl formati</label><div class="seg c2 in">${[["docx","Word (.docx)"],["pdf","PDF"]].map(([k,n])=>`<button class="${st.fmt===k?"on":""}" onclick="pk('fmt','${k}')">${n}</button>`).join("")}</div></div>`;
- if(t.s)h+=`<div class="gl card"><label class="lb">Slayd shabloni</label><div class="seg c2 in"><button class="${st.shA?"on":""}" onclick="pk('shA',1)">AI tanlasin</button><button class="${!st.shA?"on":""}" onclick="pk('shA',0)">O'zim tanlayman</button></div>${st.shA?`<div class="nt" style="text-align:left;margin-top:8px">AI mavzuga qarab eng mos shablonni o'zi tanlaydi.</div>`:`<div class="shg">${SH.map(([k,n,a,b,c])=>`<button class="${st.sh===k?"on":""}" onclick="pk('sh','${k}')"><span class="sw"><i style="background:#${a}"></i><i style="background:#${b}"></i><i style="background:#${c}"></i></span>${n}</button>`).join("")}</div>`}</div>`;
- h+=`<button class="btn" id="go" onclick="send()">Tayyorlash</button><div class="nt">Fayl 1–3 daqiqada tayyor bo'ladi.</div>`;
+ if(tp.d)h+=`<div class="gl card"><label class="lb">${t("dsL")}</label><div class="seg c3">${DG.map(k=>`<button class="${st.dg===k?"on":""}" onclick="pk('dg','${k}')">${tx("DG",k)}</button>`).join("")}</div><button class="btn gh" onclick="dmOpen()">${t("dsV")}</button></div>`;
+ h+=`<div class="gl card">`;
+ if(!(tp.s&&st.own))h+=`<label class="lb">${tp.s?t("count"):t("pages")}</label><div class="sv"><span id="sv">${st.son}</span> <small>${tp.s?t("unitS"):t("unitP")}</small></div><input type="range" min="5" max="50" step="5" value="${st.son}" oninput="sS(this.value)" aria-label="${tp.s?t("count"):t("pages")}"><div class="sc">${[5,10,15,20,25,30,35,40,45,50].map(x=>`<span>${x}</span>`).join("")}</div>`;
+ h+=`<div class="pl" id="pl"></div><div class="nt" id="pn2"></div></div>`;
+ if(tp.f)h+=`<div class="gl card"><label class="lb">${t("fmtL")}</label><div class="seg c2">${[["docx","Word (.docx)"],["pdf","PDF"]].map(([k,n])=>`<button class="${st.fmt===k?"on":""}" onclick="pk('fmt','${k}')">${n}</button>`).join("")}</div></div>`;
+ if(tp.s)h+=`<div class="gl card"><label class="lb">${t("tplL")}</label><div class="seg c2"><button class="${st.shA?"on":""}" onclick="pk('shA',1)">${t("tplAI")}</button><button class="${!st.shA?"on":""}" onclick="pk('shA',0)">${t("tplMe")}</button></div>${st.shA?`<div class="nt">${t("tplAIH")}</div>`:`<div class="tg">${SH.map(s=>`<button class="${st.sh===s[0]?"on":""}" onclick="pk('sh','${s[0]}')">${thumb(s)}<span class="nm">${s[1]}</span></button>`).join("")}</div>`}</div>`;
+ h+=`<div id="msg"></div><button class="btn" id="go" onclick="send()">${t("go")}</button><div class="nt">${t("timeN")}</div><div class="nt">⚠️ ${t("aiWarn")}</div>`;
  $("fb").innerHTML=h;pr()
 }
 function dmOpen(){
- $("dc").innerHTML=DG.map(([k,n])=>`<div class="gl card" onclick="pk('dg','${k}');dmClose()"><div class="pv ${k}"><b>Mavzu nomi</b><br>1. Kirish<br>Asosiy matn namunasi shu uslubda chiqadi.<br>2. Asosiy qism</div><b>${n}</b></div>`).join("");
+ const p=ta("PV");
+ $("dc").innerHTML=DG.map(k=>`<div class="gl card" style="cursor:pointer" onclick="pk('dg','${k}');dmClose()"><div class="pv ${k}"><b>${esc(p[0])}</b><br>${esc(p[1])}<br>${esc(p[2])}<br>${esc(p[3])}</div><b>${tx("DG",k)}</b></div>`).join("");
  $("dm").classList.add("on")
 }
 function dmClose(){$("dm").classList.remove("on")}
 
+/* ===== yuborish ===== */
+function msg(html,cls){$("msg").innerHTML=html?`<div class="warn ${cls||""}"><i>⚠️</i><div>${html}</div></div>`:"";if(html)$("msg").scrollIntoView({behavior:"smooth",block:"center"})}
+let poT=null;
+function progress(on){
+ if(!on){clearInterval(poT);$("po").classList.remove("on");return}
+ const arr=ta("ST");let i=0;
+ $("stg").textContent=arr[0];$("barI").style.width="8%";$("po").classList.add("on");
+ poT=setInterval(()=>{i=Math.min(i+1,arr.length-1);$("stg").textContent=arr[i];$("barI").style.width=Math.min(92,8+i*21)+"%"},22000)
+}
 async function send(){
- saveF();
- const t=T[st.type],topic=st.topic.trim();
- if(!topic)return alert("Avval mavzuni yozing.");
- if(t.s&&st.own&&st.matn.trim().length<40)return alert("O'z matningizni yozing (kamida bir necha gap).");
- if(!S.me.ok)return alert("Telegram ichidan oching.");
- const free=!S.me.free_used,cost=free?0:price();
- if(!free&&S.me.balance<cost)return alert("Balans yetarli emas ("+fmt(cost)+" kerak). Profil bo'limidan to'ldiring.");
- const meta=t.p&&st.pOn?{...S.person}:{};
- $("go").disabled=true;$("ld").style.display="block";
- let r=null,e=null;
+ if(busy)return;
+ saveF();msg("");
+ const tp=T[st.type],topic=st.topic.trim();
+ if(!topic){msg(t("eTopic"));const f=$("f_t");if(f)f.focus();return}
+ if(topic.length>300)return msg(t("eTopicL"));
+ if(tp.s&&!st.own&&st.mode&&st.long.trim().length<20)return msg(t("eLong"));
+ if(tp.s&&st.own&&ownN()<2)return msg(t("eOwn"));
+ if(!S.me.ok)return msg(t("eTg"));
+ const free=freeNow(),cost=free?0:price();
+ if(!free&&S.me.balance<cost)return msg(t("eBal",{p:fmt(cost)})+`<button class="btn sm" onclick="show('profile')">${t("topUp")}</button>`);
+ const meta=tp.p&&st.pOn?{...S.person}:{};
+ let matn="";
+ if(tp.s){
+  meta.til=st.til;
+  if(st.own){meta.rejim="ozim";matn=JSON.stringify(st.slides.map(x=>x.trim()).filter(Boolean))}
+  else if(st.mode){meta.rejim="tavsif";matn=st.long.trim()}
+  else meta.rejim="ai";
+ }
+ busy=true;$("go").disabled=true;progress(true);
+ let r=null,e=null,d="";
  try{
-  const res=await fetch(API+"/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({initData:tg?tg.initData:"",type:st.type,topic,hajm:t.z[st.z],son:st.son,meta,role:S.role,format:st.fmt,design:st.dg,matn:t.s&&st.own?st.matn:"",shablon:t.s&&!st.shA?st.sh:"avto"})});
-  if(res.status===402)e="402";else if(!res.ok)e="x";else r=(await res.json()).text
- }catch(x){e="x"}
- $("ld").style.display="none";
+  const res=await fetch(API+"/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({initData:tg?tg.initData:"",type:st.type,topic,hajm:tp.z[free&&tp.s?0:st.z],son:slCount(),meta,role:S.role,format:st.fmt,design:st.dg,matn,shablon:tp.s&&!st.shA?st.sh:"avto"})});
+  if(res.ok)r=(await res.json()).text;
+  else{e=String(res.status);try{const j=await res.json();d=typeof j.detail==="string"?j.detail:""}catch(x){}}
+ }catch(x){e="net"}
+ progress(false);busy=false;
  if(e){
   $("go").disabled=false;
-  if(e==="402")alert("Balans yetarli emas.");else $("out").innerHTML=`<div class="gl card">Xato yuz berdi. Qayta urinib ko'ring.</div>`;
+  if(e==="402")msg(t("eBal",{p:fmt(cost)})+`<button class="btn sm" onclick="show('profile')">${t("topUp")}</button>`);
+  else if(e==="503")msg(t("e503"),"bad");
+  else if(e==="400"&&d)msg(t("e400",{d:esc(d)}),"bad");
+  else if(e==="net")msg(t("eNet"));
+  else msg(t("eGen"),"bad");
   await loadMe();return
  }
  S.hist.unshift({type:st.type,topic,free,sana:new Date().toISOString().slice(0,16).replace("T"," ")});
  sv("talaba_tarix",S.hist.slice(0,100));sv("talaba_shaxsiy",S.person);
  const k=st.type;
  $("fb").innerHTML="";
- $("out").innerHTML=`<div class="gl card"><b>✅ Tayyor</b><div class="nt" style="text-align:left;margin-top:6px">${esc(r)}</div></div><button class="btn" onclick="openF('${k}')">Yangi ish</button><button class="btn gh" onclick="fikr()">💬 Fikr bildirish</button><button class="btn gh" onclick="show('home')">Asosiy sahifa</button>`;
+ $("out").innerHTML=`<div class="gl card"><b>${t("done")}</b><div class="nt">${esc(r)}</div><div class="nt">⚠️ ${t("aiWarn")}</div></div><button class="btn" onclick="openF('${k}')">${t("newW")}</button><button class="btn gh" onclick="fikr()">${t("fbk")}</button><button class="btn gh" onclick="show('home')">${t("homeB")}</button>`;
+ if(tg&&tg.HapticFeedback)try{tg.HapticFeedback.notificationOccurred("success")}catch(x){}
  await loadMe()
 }
 async function loadMe(){
@@ -373,47 +635,67 @@ async function loadMe(){
   const r=await fetch(API+"/me",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({initData:tg.initData})});
   if(r.ok){const d=await r.json();S.me={free_used:Number(d.free_used)===1,balance:Number(d.balance)||0,ok:true}}
  }catch(e){}
- rAll()
+ rAll();if(st&&$("form").classList.contains("on")&&$("go")&&!busy)rForm()
 }
 async function stars(n){
- if(!tg||!tg.initData)return alert("Telegram ichidan oching.");
+ if(!tg||!tg.initData)return alert(t("eTg"));
  try{
   const r=await fetch(API+"/pay_link",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({initData:tg.initData,stars:n})});
-  if(!r.ok)return alert("To'lov havolasi yaratilmadi.");
+  if(!r.ok)return alert(t("payLinkE"));
   const d=await r.json();
   tg.openInvoice(d.link,s=>{if(s==="paid")loadMe()})
- }catch(e){alert("Xato yuz berdi.")}
-}
-if(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user){
- const u=tg.initDataUnsafe.user;
- $("pn").textContent=u.first_name+(u.last_name?" "+u.last_name:"");
- $("pu").textContent=u.username?"@"+u.username:"Telegram orqali kirgan";
- $("greet").textContent="Salom, "+u.first_name+"!"
-}
-document.querySelectorAll(".dock button").forEach(b=>b.onclick=()=>show(b.dataset.g));
-let lt=0;
-document.addEventListener("touchend",e=>{const n=Date.now();if(n-lt<300)e.preventDefault();lt=n},{passive:false});
-document.addEventListener("gesturestart",e=>e.preventDefault());
-applyTheme(ls("talaba_tema",tg&&tg.colorScheme==="light"?"kunduzgi":"tungi")==="kunduzgi");
-rHome();rProf();loadMe();
-  function handleReceiptChange(input) {
-  const nameEl = document.getElementById("receiptFileName");
-  if (nameEl) {
-    nameEl.textContent = input.files && input.files[0]
-      ? input.files[0].name
-      : "Chek tanlanmagan";
-  }
-  if (typeof previewReceipt === "function") {
-    previewReceipt(input);
-  }
+ }catch(e){alert(t("genE"))}
 }
 
-function resetReceiptLabel() {
-  const nameEl = document.getElementById("receiptFileName");
-  if (nameEl) {
-    nameEl.textContent = "Chek tanlanmagan";
-  }
+/* ===== karta orqali to'lov ===== */
+function openPayModal(){$("pm").classList.add("on")}
+function closePayModal(){$("pm").classList.remove("on")}
+function pickAmt(val,btn){$("payAmt").value=val;document.querySelectorAll("#amtChips button").forEach(b=>b.classList.remove("on"));if(btn)btn.classList.add("on")}
+async function copyCard(){try{await navigator.clipboard.writeText(CARD_NUMBER.replace(/\s+/g,""));alert(t("copied"))}catch(e){alert(CARD_NUMBER)}}
+function previewReceipt(input){
+ const file=input.files&&input.files[0],img=$("receiptPreview");
+ if(!file){img.classList.remove("on");img.src="";return}
+ const reader=new FileReader();reader.onload=e=>{img.src=e.target.result;img.classList.add("on")};reader.readAsDataURL(file)
 }
+function handleReceiptChange(input){
+ const f=input.files&&input.files[0];
+ if(f&&f.size>10*1024*1024){alert(t("bigF"));input.value="";}
+ $("receiptFileName").textContent=input.files&&input.files[0]?input.files[0].name:t("noFile");
+ previewReceipt(input)
+}
+async function submitReceipt(){
+ const amount=Number($("payAmt").value||0);
+ const file=$("receiptFile").files&&$("receiptFile").files[0];
+ const note=$("receiptNote").value.trim();
+ if(!amount||amount<1000)return alert(t("minAmt"));
+ if(!file)return alert(t("needF"));
+ const btn=$("sendReceiptBtn");btn.disabled=true;btn.textContent=t("sending");
+ const user=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user?tg.initDataUnsafe.user:null;
+ try{
+  const fd=new FormData();
+  fd.append("amount",String(amount));fd.append("card_number",CARD_NUMBER);fd.append("note",note);fd.append("receipt",file);
+  if(user)fd.append("user_id",String(user.id));
+  if(tg&&tg.initData)fd.append("initData",tg.initData);
+  const res=await fetch(API+"/api/payments/receipt",{method:"POST",body:fd});
+  if(!res.ok)throw new Error("Status "+res.status);
+  S.hist.unshift({type:"tolov",topic:fmt(amount),free:false,sana:new Date().toISOString().slice(0,16).replace("T"," ")});
+  sv("talaba_tarix",S.hist.slice(0,100));
+  alert(t("sent"));
+  $("receiptFile").value="";$("receiptNote").value="";$("receiptPreview").classList.remove("on");$("receiptFileName").textContent=t("noFile");
+  closePayModal();await loadMe()
+ }catch(err){
+  if(tg&&typeof tg.sendData==="function"){tg.sendData(JSON.stringify({type:"receipt_payment",amount,note,file_name:file.name}));alert(t("sentBot"));closePayModal()}
+  else alert(t("noSrv"))
+ }finally{btn.disabled=false;btn.textContent=t("send")}
+}
+
+/* ===== ishga tushirish ===== */
+document.querySelectorAll(".dock button").forEach(b=>b.onclick=()=>show(b.dataset.g));
+let lt=0;
+document.addEventListener("touchend",e=>{const n=Date.now();if(n-lt<300&&!/TEXTAREA|INPUT/.test(e.target.tagName))e.preventDefault();lt=n},{passive:false});
+document.addEventListener("gesturestart",e=>e.preventDefault());
+applyTheme(ls("talaba_tema",tg&&tg.colorScheme==="light"?"kunduzgi":"tungi")==="kunduzgi");
+applyStatic();rHome();rProf();loadMe();
 </script>
 </body>
 </html>
