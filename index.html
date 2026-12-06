@@ -427,7 +427,7 @@ const SH=[["business","Business","FFFFFF","1969B4","0D2344","0D2344","band"],["g
  ["ocean","Ocean","F3F8FC","0A84C6","0B3954","0B3954","pill"],["sunset","Sunset","FFF7F0","E8602F","7A2E1F","5A2316","corner"],["royal","Royal Night","140D2B","F5C451","F5C451","FFFFFF","underline"],["mint","Mint","F0FAF7","0F9A8A","0E4D45","0E4D45","pill"],["coral","Coral","FFF5F3","E9454D","3A1D3B","3A1D3B","side"],["midnight","Midnight","0A0F1F","8B7BFF","5EE7FF","FFFFFF","stripe"],["sand","Sand","FBF7EF","A9772A","4A3520","3B2A19","underline"],["forest","Forest","0D1E17","7CD992","7CD992","FFFFFF","side"],["rose","Rose Gold","FFF7F8","BC5871","5A2A3A","4A2230","corner"],["slate","Slate","F5F7FA","2F6FEB","1E293B","1E293B","stripe"]];
 const OZIM_QOSH=5;
 const pDoc=p=>3990+Math.ceil(Math.max(0,p-10)/5)*2000;
-const pSl=(n,z)=>[3500,5500,7500][z||0]+Math.ceil(Math.max(0,n-10)/5)*(z==2?1500:1000);
+const pSl=(n,z)=>[3500,5500,9900][z||0]+Math.ceil(Math.max(0,n-10)/5)*(z==2?2500:1000);
 const freeNow=()=>S.me.ok&&!S.me.free_used;
 const ownN=()=>st.slides.filter(x=>x.trim()).length;
 const slCount=()=>T[st.type].s&&st.own?Math.max(2,ownN())+OZIM_QOSH:st.son;
@@ -513,7 +513,7 @@ function pr(){
  const tp=T[st.type],p=price(),n=slCount();
  const unit=tp.s?t("unitS"):t("unitP");
  $("pl").innerHTML=`${tp.s?t("count"):t("pages")}: <b>${n} ${unit}</b> · ${t("priceW")}: <b>${freeNow()?t("freeW"):fmt(p)}</b>`;
- $("pn2").textContent=tp.s?t("priceS",{p:fmt([3500,5500,7500][st.z]),s:fmt(st.z==2?1500:1000)}):t("priceD",{p:fmt(3990),s:fmt(2000)});
+ $("pn2").textContent=tp.s?t("priceS",{p:fmt([3500,5500,9900][st.z]),s:fmt(st.z==2?2500:1000)}):t("priceD",{p:fmt(3990),s:fmt(2000)});
  if($("ownTot")){const k=ownN();$("ownTot").textContent=t("ownTot",{t:k+OZIM_QOSH,n:k,a:OZIM_QOSH})}
  $("go").textContent=freeNow()?t("goF"):t("goP",{p:fmt(p)})
 }
@@ -555,7 +555,7 @@ function rForm(){
   h+=`</div>`;
  }
  if(tp.s){
-  h+=`<div class="gl card"><label class="lb">${t(tp.zl)}</label><div class="tiers">${tp.z.map((n,i)=>{const lock=freeNow()&&i>0;return `<button class="tier ${st.z===i?"on":""}" ${lock?"disabled":""} onclick="pk('z',${i})"><span class="dot"></span><span style="flex:1"><b>${tx("Z",n)}<span>${fmt([3500,5500,7500][i])}</span></b><small>${tx("TD",n)}</small></span></button>`}).join("")}</div>${freeNow()?`<div class="nt">${t("lockF")}</div>`:""}</div>`;
+  h+=`<div class="gl card"><label class="lb">${t(tp.zl)}</label><div class="tiers">${tp.z.map((n,i)=>{const lock=freeNow()&&i>0;return `<button class="tier ${st.z===i?"on":""}" ${lock?"disabled":""} onclick="pk('z',${i})"><span class="dot"></span><span style="flex:1"><b>${tx("Z",n)}<span>${fmt([3500,5500,9900][i])}</span></b><small>${tx("TD",n)}</small></span></button>`}).join("")}</div>${freeNow()?`<div class="nt">${t("lockF")}</div>`:""}</div>`;
  }else{
   h+=`<div class="gl card"><label class="lb">${t(tp.zl)}</label><div class="seg c3">${tp.z.map((n,i)=>`<button class="${st.z===i?"on":""}" onclick="pk('z',${i})">${tx("Z",n)}</button>`).join("")}</div></div>`;
  }
