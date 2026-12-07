@@ -423,8 +423,7 @@ const pfl=()=>(T[st.type].s?PF:PFD)[S.role];
 function ph(k){const o=I[base()].PH||I.uz.PH||{};const s=o[k]||"";return LANG==="uz_yangi"?yangi(s):s}
 const DG=["oddiy","klassik","zamonaviy"];
 /* [kalit, nom, fon, accent, accent2, matn, uslub] */
-const SH=[["business","Business","FFFFFF","1969B4","0D2344","0D2344","band"],["gradient","Gradient","F7F5FF","B441DC","362496","362496","frame"],["minimal","Minimal","FFFFFF","B09169","303030","303030","bar"],["dark","Dark","0F0F14","CDA350","CDA350","FFFFFF","bar"],["education","Education","FFFFFF","0091D2","0F3769","0F3769","band"],["creative","Creative","FAEEFA","E641A0","491982","491982","frame"],["nature","Nature","EFF7EB","73A055","1E4B30","1E4B30","bar"],["tech","Tech","051930","00BEDC","00BEDC","FFFFFF","frame"],["elegant","Elegant","FFFFFF","7D91A5","324155","324155","bar"],["aurora","Aurora","EDF1FF","5091E6","1E2869","1E2869","band"],
- ["ocean","Ocean","F3F8FC","0A84C6","0B3954","0B3954","pill"],["sunset","Sunset","FFF7F0","E8602F","7A2E1F","5A2316","corner"],["royal","Royal Night","140D2B","F5C451","F5C451","FFFFFF","underline"],["mint","Mint","F0FAF7","0F9A8A","0E4D45","0E4D45","pill"],["coral","Coral","FFF5F3","E9454D","3A1D3B","3A1D3B","side"],["midnight","Midnight","0A0F1F","8B7BFF","5EE7FF","FFFFFF","stripe"],["sand","Sand","FBF7EF","A9772A","4A3520","3B2A19","underline"],["forest","Forest","0D1E17","7CD992","7CD992","FFFFFF","side"],["rose","Rose Gold","FFF7F8","BC5871","5A2A3A","4A2230","corner"],["slate","Slate","F5F7FA","2F6FEB","1E293B","1E293B","stripe"]];
+const SH=[["akademik","Akademik","F7F3EA","E5554F","1E2235","1E2235","akad"],["tun","Tungi oltin","161827","F7C548","8E5BD9","FFFFFF","akad"],["ufq","Ufq","F4F7FB","2F80ED","14213D","14213D","akad"],["bahor","Bahor","FBF8F3","2A9D8F","264653","264653","akad"],["ocean","Ocean Blue","F3F8FC","0A84C6","0B3954","0B3954","pill"],["royal","Royal Night","140D2B","F5C451","F5C451","FFFFFF","underline"],["sunset","Sunset Warm","FFF7F0","E8602F","7A2E1F","5A2316","corner"],["midnight","Midnight Neon","0A0F1F","8B7BFF","5EE7FF","FFFFFF","stripe"],["mint","Fresh Mint","F0FAF7","0F9A8A","0E4D45","0E4D45","pill"],["sand","Classic Sand","FBF7EF","A9772A","4A3520","3B2A19","underline"],["coral","Coral Pop","FFF5F3","E9454D","3A1D3B","3A1D3B","side"],["forest","Deep Forest","0D1E17","7CD992","7CD992","FFFFFF","side"],["rose","Rose Gold","FFF7F8","BC5871","5A2A3A","4A2230","corner"],["slate","Slate Pro","F5F7FA","2F6FEB","1E293B","1E293B","stripe"]];
 const OZIM_QOSH=5;
 const pDoc=p=>3990+Math.ceil(Math.max(0,p-10)/5)*2000;
 const pSl=(n,z)=>[3500,5500,9900][z||0]+Math.ceil(Math.max(0,n-10)/5)*(z==2?2500:1000);
@@ -491,7 +490,7 @@ function rAll(){rHome();rProf();rHist();if(st&&$("form").classList.contains("on"
 /* ===== forma ===== */
 function openF(k){
  const sl=(SL_LANGS.find(x=>x[0]===LANG)||SL_LANGS[0])[0];
- st={type:k,z:0,son:10,topic:"",pOn:1,fmt:"docx",dg:"oddiy",own:0,mode:0,long:"",slides:["","",""],shA:1,sh:"business",til:sl,rm:ls("talaba_ramka",1)};
+ st={type:k,z:0,son:10,topic:"",pOn:1,fmt:"docx",dg:"oddiy",own:0,mode:0,long:"",slides:["","",""],shA:1,sh:"akademik",til:sl,rm:ls("talaba_ramka",1)};
  $("out").innerHTML="";show("form");rForm()
 }
 function saveF(){
@@ -528,6 +527,7 @@ function thumb(s){
  else if(sty==="corner")h+=`<i style="right:-14%;top:-30%;width:42%;aspect-ratio:1;border-radius:50%;background:#${a};opacity:.25"></i><i class="k" style="background:#${a}"></i><i class="t" style="background:#${tc}"></i>`;
  else if(sty==="underline")h+=`<i class="k" style="background:#${a}"></i><i class="t" style="background:#${tc}"></i><i style="left:14%;top:39%;width:14%;height:3%;background:#${a}"></i>`;
  else if(sty==="side")h+=`<i style="left:0;top:0;width:7%;height:100%;background:#${dark?"2a3b33":a2}"></i><i style="left:7%;top:0;width:1.5%;height:100%;background:#${a}"></i><i class="k" style="background:#${a}"></i><i class="t" style="background:#${tc}"></i>`;
+ else if(sty==="akad")h+=`<i style="left:8%;top:12%;width:7%;height:2.5%;background:#${a}"></i><i class="k" style="left:17%;top:11%;width:16%;height:4%;background:#${a};opacity:.7"></i><i class="t" style="left:8%;top:21%;width:56%;height:10%;background:#${tc}"></i>${[0,1,2,3,4].map(i=>`<i style="left:${8+i*4}%;bottom:7%;width:3%;height:${4+i*2.5}%;background:#${["F28F3B","E5554F","8E5BD9","2F80ED","F7C548"][i]}"></i>`).join("")}`;
  else h+=`<i style="left:0;top:0;width:100%;height:4%;background:#${a}"></i><i style="left:0;top:4%;width:100%;height:1.5%;background:#${a2}"></i><i class="k" style="background:#${a}"></i><i class="t" style="background:#${tc}"></i>`;
  h+=`<i class="l" style="top:52%;width:58%;background:${ln}"></i><i class="l" style="top:63%;width:50%;background:${ln}"></i><i class="l" style="top:74%;width:54%;background:${ln}"></i><i style="right:9%;top:50%;width:20%;height:32%;border-radius:3px;background:#${a};opacity:.5"></i>`;
  return `<div class="th" style="background:#${bg}">${h}</div>`
